@@ -11,14 +11,14 @@ from src.aplicacion import RUTA_ICONO, VentanaPrincipalSispru
 from src.datos.conexion import inicializar_base_datos
 
 RAIZ = Path(__file__).resolve().parents[1]
-VARIANTES = ("sispru", "sispru_carpeta", "sispru_entorno")
+VARIANTES = ("sispru", "dir_sispru", "sispru_entorno")
 
 
 @pytest.mark.parametrize("nombre", VARIANTES)
 def test_variantes_de_icono_con_tamanos_requeridos(nombre: str) -> None:
     """Cada variante debe traer 16 px y 256 px para explorador y barra de tareas."""
-    ruta = RAIZ / "recursos" / f"{nombre}.ico"
-    assert ruta.exists(), f"Falta recursos/{nombre}.ico"
+    ruta = RAIZ / "iconos" / f"{nombre}.ico"
+    assert ruta.exists(), f"Falta iconos/{nombre}.ico"
     with Image.open(ruta) as icono:
         tamanos = set(icono.info.get("sizes", set()))
     assert (16, 16) in tamanos
@@ -27,7 +27,7 @@ def test_variantes_de_icono_con_tamanos_requeridos(nombre: str) -> None:
 
 def test_png_maestro_existe_y_es_cuadrado() -> None:
     """El PNG de origen debe existir a 1024 px."""
-    ruta = RAIZ / "recursos" / "icono_sispru.png"
+    ruta = RAIZ / "iconos" / "sispru.png"
     assert ruta.exists()
     with Image.open(ruta) as imagen:
         assert imagen.size == (1024, 1024)

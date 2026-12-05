@@ -33,6 +33,8 @@ dice en qué etapa.
 1. **Proyectos y Procesos.** Crea el proyecto: identificador, nombre, contratista,
    régimen, procedimiento, fecha de cierre. Al guardar se calcula la fecha base
    B0 (30 días antes del cierre).
+   Para empezar rápido: **Archivo → Nuevo proyecto guiado…** (datos → disciplina →
+   vacío o con semillas de rubros).
 2. **Catálogo Maestro de Precios.** Administra bases de precios, recursos
    (equipo, mano de obra, materiales, transporte) y la biblioteca de APU.
 3. **Cálculos Auxiliares.** Salario real por hora, costo horario de equipo y
@@ -51,11 +53,22 @@ dice en qué etapa.
 
 - **`Ctrl+S`** guarda todo lo del proyecto activo: APU, presupuesto, cronograma,
   fórmula y la planilla seleccionada.
-- La barra de estado te dice qué se guardó.
+- La barra de estado te dice qué se guardó y muestra **proyecto · disciplina** a la
+  derecha.
 - **Datos de ejemplo**: al abrir, la aplicación muestra datos de muestra. Si
   pulsas `Ctrl+S` sin haber editado nada, **no se guardan** (así no contaminas tu
   base con cifras ficticias). Para usarlos como punto de partida, elige
   **Archivo → Usar datos de ejemplo como reales**, o edita cualquier celda.
+
+### 4.1 Paleta de comandos (`Ctrl+K`)
+
+Una sola entrada para todo. Escribe parte del nombre y elige:
+
+- «guardar», «importar excel», «semillas», «exportar pdf», «exportar proyecto».
+- «ir a cronograma» salta a esa pestaña.
+- `↑` `↓` para moverse, `Enter` para ejecutar, `Esc` para cerrar.
+
+Es la forma más rápida de operar sin buscar en los menús.
 
 ## 5. Planillas múltiples (planillas mensuales)
 
@@ -126,6 +139,7 @@ Para restaurar:
 | El PDF no muestra el logo | La ruta del logo es relativa a `C:\Proyectos\SISPRU` y el archivo debe existir |
 | `Ctrl+S` no guarda | Estás en datos de ejemplo: edita algo o usa **Usar datos de ejemplo como reales** |
 | Cambié de proyecto y faltan datos | Cada proyecto tiene sus propios datos; cambia de proyecto en la pestaña 1 |
+| Una celda se pintó de rojo | El valor no es numérico o es negativo; pasa el cursor para ver el motivo y corrígelo |
 
 ## 11. Limitaciones conocidas
 

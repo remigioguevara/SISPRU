@@ -1,0 +1,51 @@
+{
+  "disciplinas": ["CIVIL", "ELECTRICA", "TELECOM"],
+  "descripcion": "Rubros compartidos: se definen una vez y sirven a las tres disciplinas.",
+  "rubros": [
+    {
+      "codigo": "COM-001",
+      "descripcion": "Pozo de revisión 60 x 60 x 100 cm",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-LADRILLO", "descripcion": "Ladrillo mambrón", "unidad": "u", "cantidad": "90.00", "tarifa": "0.35"},
+        {"grupo": "MAT", "codigo": "MAT-MORTERO", "descripcion": "Mortero", "unidad": "m3", "cantidad": "0.15", "tarifa": "95.00"},
+        {"grupo": "MAT", "codigo": "MAT-TAPA-POZO", "descripcion": "Marco y tapa", "unidad": "u", "cantidad": "1.00", "tarifa": "45.00"},
+        {"grupo": "MO", "codigo": "MO-ALBANIL", "descripcion": "Albañil", "unidad": "h", "cantidad": "6.00", "tarifa": "4.50"},
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "4.00", "tarifa": "3.50"}
+      ]
+    },
+    {
+      "codigo": "COM-002",
+      "descripcion": "Desalojo de escombros",
+      "unidad": "m3",
+      "componentes": [
+        {"grupo": "EQ", "codigo": "EQ-VOLQUETA", "descripcion": "Volqueta", "unidad": "h", "cantidad": "0.20", "tarifa": "30.00"},
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "0.50", "tarifa": "3.50"}
+      ]
+    },
+    {
+      "codigo": "COM-003",
+      "descripcion": "Excavación manual en zanja",
+      "unidad": "m3",
+      "componentes": [
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "1.20", "tarifa": "3.50"}
+      ]
+    },
+    {
+      "codigo": "COM-004",
+      "descripcion": "Transporte de materiales",
+      "unidad": "m3-km",
+      "componentes": [
+        {"grupo": "EQ", "codigo": "EQ-VOLQUETA", "descripcion": "Volqueta", "unidad": "h", "cantidad": "0.05", "tarifa": "30.00"}
+      ]
+    },
+    {
+      "codigo": "COM-005",
+      "descripcion": "Limpieza final de obra",
+      "unidad": "m2",
+      "componentes": [
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "0.08", "tarifa": "3.50"}
+      ]
+    }
+  ]
+}

@@ -39,9 +39,12 @@ C:\Proyectos\SISPRU\
 ├── verificar.ps1               # Compilación + pruebas + arranque, en un comando
 ├── alembic.ini
 ├── alembic\                    # Revisión base y migraciones versionadas
-├── recursos\                   # Iconos y plantillas de reportes configurables
-│   ├── plantillas\             # membrete.json / estilos_excel.json (+ ejemplos)
-│   └── generar_icono.py
+├── iconos\                     # Almacén propio de iconos (aplicación, carpeta y entorno)
+│   ├── sispru.ico / dir_sispru.ico / sispru_entorno.ico
+│   ├── generar_icono.py
+│   └── configurar_iconos_y_accesos.ps1
+├── recursos\                   # Plantillas de reportes configurables
+│   └── plantillas\             # membrete.json / estilos_excel.json (+ ejemplos)
 ├── .agents\
 │   ├── rules\                  # Reglas operativas atómicas (00..50)
 │   └── skills\                 # Procedimientos documentales y de auditoría

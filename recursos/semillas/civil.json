@@ -1,0 +1,108 @@
+{
+  "disciplina": "CIVIL",
+  "descripcion": "Rubros típicos de obra civil. Tarifas ilustrativas en USD.",
+  "rubros": [
+    {
+      "codigo": "CIV-001",
+      "descripcion": "Excavación a cielo abierto en suelo natural",
+      "unidad": "m3",
+      "componentes": [
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "0.80", "tarifa": "3.50"},
+        {"grupo": "EQ", "codigo": "EQ-RETRO", "descripcion": "Retroexcavadora", "unidad": "h", "cantidad": "0.15", "tarifa": "28.00"}
+      ]
+    },
+    {
+      "codigo": "CIV-002",
+      "descripcion": "Replanteo y nivelación de terreno",
+      "unidad": "m2",
+      "componentes": [
+        {"grupo": "MO", "codigo": "MO-TOPOGRAFO", "descripcion": "Topógrafo", "unidad": "h", "cantidad": "0.02", "tarifa": "6.00"},
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "0.04", "tarifa": "3.50"},
+        {"grupo": "MAT", "codigo": "MAT-ESTACA", "descripcion": "Estaca de madera", "unidad": "u", "cantidad": "0.10", "tarifa": "1.20"}
+      ]
+    },
+    {
+      "codigo": "CIV-003",
+      "descripcion": "Hormigón simple f'c=210 kg/cm2",
+      "unidad": "m3",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-CEMENTO", "descripcion": "Cemento Portland 50 kg", "unidad": "saco", "cantidad": "7.00", "tarifa": "8.50"},
+        {"grupo": "MAT", "codigo": "MAT-ARENA", "descripcion": "Arena gruesa", "unidad": "m3", "cantidad": "0.50", "tarifa": "18.00"},
+        {"grupo": "MAT", "codigo": "MAT-RIPIO", "descripcion": "Ripio triturado", "unidad": "m3", "cantidad": "0.70", "tarifa": "16.00"},
+        {"grupo": "MO", "codigo": "MO-ALBANIL", "descripcion": "Albañil", "unidad": "h", "cantidad": "2.00", "tarifa": "4.50"},
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "4.00", "tarifa": "3.50"},
+        {"grupo": "EQ", "codigo": "EQ-CONCRETERA", "descripcion": "Concretera 1 saco", "unidad": "h", "cantidad": "0.50", "tarifa": "6.00", "modo": "FACTOR", "rendimiento": "0.50"}
+      ]
+    },
+    {
+      "codigo": "CIV-004",
+      "descripcion": "Acero de refuerzo fy=4200 kg/cm2",
+      "unidad": "kg",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-ACERO", "descripcion": "Acero de refuerzo", "unidad": "kg", "cantidad": "1.05", "tarifa": "1.15"},
+        {"grupo": "MO", "codigo": "MO-FIERRERO", "descripcion": "Fierrero", "unidad": "h", "cantidad": "0.03", "tarifa": "4.80"},
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "0.02", "tarifa": "3.50"}
+      ]
+    },
+    {
+      "codigo": "CIV-005",
+      "descripcion": "Mampostería de bloque de 15 cm",
+      "unidad": "m2",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-BLOQUE", "descripcion": "Bloque de hormigón 15 cm", "unidad": "u", "cantidad": "12.50", "tarifa": "0.85"},
+        {"grupo": "MAT", "codigo": "MAT-MORTERO", "descripcion": "Mortero de pega", "unidad": "m3", "cantidad": "0.02", "tarifa": "95.00"},
+        {"grupo": "MO", "codigo": "MO-ALBANIL", "descripcion": "Albañil", "unidad": "h", "cantidad": "0.50", "tarifa": "4.50"},
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "0.30", "tarifa": "3.50"}
+      ]
+    },
+    {
+      "codigo": "CIV-006",
+      "descripcion": "Enlucido de paredes con mortero",
+      "unidad": "m2",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-MORTERO", "descripcion": "Mortero de enlucido", "unidad": "m3", "cantidad": "0.02", "tarifa": "95.00"},
+        {"grupo": "MO", "codigo": "MO-ALBANIL", "descripcion": "Albañil", "unidad": "h", "cantidad": "0.35", "tarifa": "4.50"}
+      ]
+    },
+    {
+      "codigo": "CIV-007",
+      "descripcion": "Contrapiso de hormigón e=8 cm",
+      "unidad": "m2",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-HORMIGON", "descripcion": "Hormigón premezclado", "unidad": "m3", "cantidad": "0.08", "tarifa": "95.00"},
+        {"grupo": "MO", "codigo": "MO-ALBANIL", "descripcion": "Albañil", "unidad": "h", "cantidad": "0.20", "tarifa": "4.50"},
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "0.15", "tarifa": "3.50"}
+      ]
+    },
+    {
+      "codigo": "CIV-008",
+      "descripcion": "Cubierta de zinc con correas metálicas",
+      "unidad": "m2",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-ZINC", "descripcion": "Plancha de zinc", "unidad": "m2", "cantidad": "1.10", "tarifa": "9.50"},
+        {"grupo": "MAT", "codigo": "MAT-CORREA", "descripcion": "Correa metálica", "unidad": "u", "cantidad": "0.50", "tarifa": "6.00"},
+        {"grupo": "MO", "codigo": "MO-CARPINTERO", "descripcion": "Carpintero metálico", "unidad": "h", "cantidad": "0.25", "tarifa": "5.00"},
+        {"grupo": "MO", "codigo": "MO-PEON", "descripcion": "Peón", "unidad": "h", "cantidad": "0.15", "tarifa": "3.50"}
+      ]
+    },
+    {
+      "codigo": "CIV-009",
+      "descripcion": "Pintura de caucho a dos manos",
+      "unidad": "m2",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-PINTURA", "descripcion": "Pintura de caucho", "unidad": "gl", "cantidad": "0.25", "tarifa": "12.00"},
+        {"grupo": "MO", "codigo": "MO-PINTOR", "descripcion": "Pintor", "unidad": "h", "cantidad": "0.15", "tarifa": "4.80"}
+      ]
+    },
+    {
+      "codigo": "CIV-010",
+      "descripcion": "Puerta metálica 1.00 x 2.10 m",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-PUERTA", "descripcion": "Puerta metálica", "unidad": "u", "cantidad": "1.00", "tarifa": "180.00"},
+        {"grupo": "MAT", "codigo": "MAT-ELECTRODO", "descripcion": "Electrodos", "unidad": "kg", "cantidad": "0.30", "tarifa": "4.00"},
+        {"grupo": "MO", "codigo": "MO-SOLDADOR", "descripcion": "Soldador", "unidad": "h", "cantidad": "2.00", "tarifa": "5.50"}
+      ]
+    }
+  ]
+}

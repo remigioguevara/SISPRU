@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 from src.nucleo.apu import LineaApuEntrada, ResultadoApu, calcular_apu
 from src.nucleo.etiquetas import GRUPOS, etiqueta_grupo
 from src.ui.cargador_ui import cargar_ui_en_widget
+from src.ui.validacion_visual import marcar_celda_tabla, motivo_decimal
 
 
 class ModuloApuWidget(QWidget):
@@ -172,9 +173,21 @@ class ModuloApuWidget(QWidget):
             self.tabla.removeRow(fila)
             self.recalcular()
 
-    def _al_editar_celda(self, _fila: int, columna: int) -> None:
-        if not self._bloqueando_senales and columna != 8:
-            self.recalcular()
+    def _al_editar_celda(self, fila: int, columna: int) -> None:
+        if self._bloqueando_senales or columna == 8:
+            return
+        if columna in (3, 4):
+            self._validar_numerica(fila, columna)
+        self.recalcular()
+
+    def _validar_numerica(self, fila: int, columna: int) -> None:
+        """Pinta en rojo la cantidad o tarifa inválida, sin bloquear."""
+        item = self.tabla.item(fila, columna)
+        motivo = motivo_decimal(item.text() if item is not None else "")
+        previo = self._bloqueando_senales
+        self._bloqueando_senales = True
+        marcar_celda_tabla(item, motivo is None, motivo or "")
+        self._bloqueando_senales = previo
 
     @staticmethod
     def _texto_a_decimal(item: QTableWidgetItem | None, defecto: Decimal) -> Decimal:

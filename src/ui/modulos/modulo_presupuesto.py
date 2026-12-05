@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation
 from typing import Callable
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QComboBox,
     QDoubleSpinBox,
@@ -20,7 +20,11 @@ from PySide6.QtWidgets import (
 )
 from sqlalchemy import Engine
 
-from src.datos.repositorios import cargar_apu_por_id, listar_apus
+from src.datos.repositorios import (
+    cargar_apu_por_id,
+    listar_apus,
+    listar_apus_por_disciplina,
+)
 from src.nucleo.apu import calcular_apu
 from src.nucleo.presupuesto import (
     CapituloCalculado,
@@ -37,6 +41,7 @@ from src.ui.modulos.presupuesto_vistas import (
     poblar_arbol_capitulos,
     poblar_tabla_desglose,
 )
+from src.ui.validacion_visual import marcar_celda_arbol, motivo_decimal
 
 
 class ModuloPresupuestoWidget(QWidget):
@@ -48,11 +53,13 @@ class ModuloPresupuestoWidget(QWidget):
         self,
         motor: Engine | None = None,
         obtener_base_id: Callable[[], int] | None = None,
+        obtener_disciplina: Callable[[], str] | None = None,
         padre: QWidget | None = None,
     ) -> None:
         super().__init__(padre)
         self._motor = motor
         self._obtener_base_id = obtener_base_id
+        self._obtener_disciplina = obtener_disciplina
         self._capitulos_entrada: list[CapituloEntrada] = []
         self._ultimo_resultado: ResultadoPresupuesto | None = None
         self._ultimo_desglose: list[RecursoConsolidado] = []
@@ -220,6 +227,15 @@ class ModuloPresupuestoWidget(QWidget):
         )
         self.recalcular()
 
+    def apus_disponibles_para_insertar(self) -> list:
+        """APUs de la base activa visibles para la disciplina del proyecto."""
+        if self._motor is None or self._obtener_base_id is None:
+            return []
+        disciplina = self._obtener_disciplina() if self._obtener_disciplina else None
+        return listar_apus_por_disciplina(
+            self._motor, self._obtener_base_id(), disciplina
+        )
+
     def insertar_apu_desde_base_dialogo(self) -> None:
         """Permite elegir un APU de la Base de Precios Maestra e insertarlo como rubro."""
         if self._motor is None or self._obtener_base_id is None:
@@ -227,7 +243,7 @@ class ModuloPresupuestoWidget(QWidget):
                 self, "Base no conectada", "No hay una base de precios SQLite vinculada."
             )
             return
-        apus = listar_apus(self._motor, self._obtener_base_id())
+        apus = self.apus_disponibles_para_insertar()
         if not apus:
             QMessageBox.information(
                 self,
@@ -321,11 +337,14 @@ class ModuloPresupuestoWidget(QWidget):
         if not isinstance(meta, tuple) or meta[0] != "ITEM_RAIZ":
             return
         idx_cap, idx_item = meta[1], meta[2]
-        try:
-            nueva_cant = max(Decimal("0"), Decimal(nodo.text(3).strip().replace(",", ".")))
-        except InvalidOperation:
-            self.recalcular()
+        motivo = motivo_decimal(nodo.text(3))
+        previo = self._bloqueando_arbol
+        self._bloqueando_arbol = True
+        marcar_celda_arbol(nodo, 3, motivo is None, motivo or "")
+        self._bloqueando_arbol = previo
+        if motivo is not None:
             return
+        nueva_cant = max(Decimal("0"), Decimal(nodo.text(3).strip().replace(",", ".")))
         cap = self._capitulos_entrada[idx_cap]
         it = cap.items[idx_item]
         items_n = list(cap.items)
@@ -335,7 +354,9 @@ class ModuloPresupuestoWidget(QWidget):
         self._capitulos_entrada[idx_cap] = CapituloEntrada(
             cap.codigo, cap.descripcion, items_n, cap.subcapitulos
         )
-        self.recalcular()
+        # Reconstruir el árbol dentro de la señal que emite el propio ítem puede
+        # borrar el emisor y abortar Qt. Se difiere al siguiente ciclo.
+        QTimer.singleShot(0, self.recalcular)
 
     # ------------------------------------------------------------------
     # CÁLCULO, ÁRBOL Y DESGLOSE CONSOLIDADO DE RECURSOS

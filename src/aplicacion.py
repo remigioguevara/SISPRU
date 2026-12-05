@@ -13,6 +13,7 @@ from PySide6.QtUiTools import QUiLoader
 from PySide6.QtWidgets import (
     QApplication,
     QFileDialog,
+    QLabel,
     QMainWindow,
     QMenu,
     QMessageBox,
@@ -34,6 +35,7 @@ from src.datos.portabilidad import (
     exportar_proyecto,
     importar_proyecto,
 )
+from src.datos.semillas import importar_semillas
 from src.datos.repositorios import (
     cargar_apu_por_id,
     cargar_cronograma_de_bd,
@@ -41,12 +43,16 @@ from src.datos.repositorios import (
     cargar_planilla_de_bd,
     cargar_presupuesto_de_bd,
     cargar_ultimo_apu,
+    disciplina_de_proyecto,
     guardar_apu_en_bd,
     guardar_cronograma_en_bd,
     guardar_formula_en_bd,
     guardar_planilla_en_bd,
     guardar_presupuesto_en_bd,
+    guardar_proyecto,
+    listar_disciplinas,
     listar_numeros_planilla,
+    listar_proyectos,
     obtener_o_crear_proyecto_default,
     siguiente_numero_planilla,
 )
@@ -59,6 +65,7 @@ from src.reportes import (
     generar_pdf_cronograma,
     generar_pdf_presupuesto,
 )
+from src.nucleo.disciplinas import validar_unidad
 from src.nucleo.reajuste import evaluar_procedimiento_obra
 from src.ui.cargador_ui import DIRECTORIO_DISENOS
 from src.ui.modulos.contenido_ayuda import MAPA_PESTANA_A_TEMA
@@ -70,10 +77,12 @@ from src.ui.modulos.modulo_cronograma import ModuloCronogramaWidget
 from src.ui.modulos.modulo_indices import ModuloIndicesWidget
 from src.ui.modulos.modulo_presupuesto import ModuloPresupuestoWidget
 from src.ui.modulos.modulo_proyectos import ModuloProyectosWidget
+from src.ui.asistente_proyecto import AsistenteProyecto
 from src.ui.modulos.modulo_reajuste import ModuloReajusteWidget
+from src.ui.paleta_comandos import Comando, DialogoPaletaComandos
 
 RUTA_BD_POR_DEFECTO = Path(__file__).resolve().parent.parent / "datos" / "sispru.sqlite"
-RUTA_ICONO = Path(__file__).resolve().parent.parent / "recursos" / "sispru.ico"
+RUTA_ICONO = Path(__file__).resolve().parent.parent / "iconos" / "sispru.ico"
 
 
 class HiloTareaFondo(QThread):
@@ -186,7 +195,10 @@ class VentanaPrincipalSispru(QMainWindow):
         )
         self.mod_apu = ModuloApuWidget(self)
         self.mod_presupuesto = ModuloPresupuestoWidget(
-            self._motor, lambda: self.mod_base_precios.base_activa_id, self
+            self._motor,
+            lambda: self.mod_base_precios.base_activa_id,
+            obtener_disciplina=self._disciplina_activa,
+            padre=self,
         )
         self.mod_cronograma = ModuloCronogramaWidget(self)
         self.mod_reajuste = ModuloReajusteWidget(
@@ -212,7 +224,15 @@ class VentanaPrincipalSispru(QMainWindow):
         self.mod_auxiliares.recurso_actualizado.connect(self._al_actualizar_recurso_auxiliar)
 
         self.statusBar().showMessage(
-            "SISPRU listo — Ctrl+S guarda en SQLite | F1 abre el Manual de Usuario"
+            "SISPRU listo — Ctrl+S guarda en SQLite | Ctrl+K abre comandos | F1 abre el Manual"
+        )
+        self._lbl_contexto = QLabel("")
+        self._lbl_guardado = QLabel("Sin cambios")
+        self.statusBar().addPermanentWidget(self._lbl_contexto)
+        self.statusBar().addPermanentWidget(self._lbl_guardado)
+        self._actualizar_contexto_estado()
+        self.mod_proyectos.combo_disciplina.currentIndexChanged.connect(
+            self._actualizar_contexto_estado
         )
 
     def _al_actualizar_recurso_auxiliar(self, codigo: str) -> None:
@@ -232,6 +252,13 @@ class VentanaPrincipalSispru(QMainWindow):
         self.accion_manual.triggered.connect(self.abrir_ayuda_contextual)
         self.accion_acerca.triggered.connect(self._mostrar_acerca_de)
 
+        self.accion_paleta = QAction("Paleta de comandos", self)
+        self.accion_paleta.setShortcut("Ctrl+K")
+        self.accion_paleta.triggered.connect(self.abrir_paleta_comandos)
+        menu_ayuda = self.findChild(QMenu, "menu_ayuda")
+        if menu_ayuda is not None:
+            menu_ayuda.addAction(self.accion_paleta)
+
         self.accion_aceptar_ejemplo = QAction("Usar datos de ejemplo como reales", self)
         self.accion_aceptar_ejemplo.triggered.connect(self.aceptar_datos_de_ejemplo)
         self.accion_plantillas = QAction("Abrir plantillas de reportes", self)
@@ -247,12 +274,18 @@ class VentanaPrincipalSispru(QMainWindow):
         self.accion_exportar_proyecto.triggered.connect(self._exportar_proyecto_dialogo)
         self.accion_importar_proyecto = QAction("Importar proyecto…", self)
         self.accion_importar_proyecto.triggered.connect(self._importar_proyecto_dialogo)
+        self.accion_cargar_semillas = QAction("Cargar semillas de rubros…", self)
+        self.accion_cargar_semillas.triggered.connect(self._cargar_semillas)
+        self.accion_proyecto_guiado = QAction("Nuevo proyecto guiado…", self)
+        self.accion_proyecto_guiado.triggered.connect(self._nuevo_proyecto_guiado)
         if menus:
             menu_archivo = menus[0].menu()
             if menu_archivo is not None:
                 menu_archivo.addSeparator()
+                menu_archivo.addAction(self.accion_proyecto_guiado)
                 menu_archivo.addAction(self.accion_exportar_proyecto)
                 menu_archivo.addAction(self.accion_importar_proyecto)
+                menu_archivo.addAction(self.accion_cargar_semillas)
 
         self.accion_guia_reportes = QAction("Guía de reportes", self)
         self.accion_guia_reportes.triggered.connect(
@@ -287,7 +320,10 @@ class VentanaPrincipalSispru(QMainWindow):
                 "Documentos PDF (*.pdf)",
                 self.mod_presupuesto.recalcular,
                 lambda datos, ruta: generar_pdf_presupuesto(
-                    datos, self._nombre_proyecto_activo, ruta
+                    datos,
+                    self._nombre_proyecto_activo,
+                    ruta,
+                    disciplina=self._disciplina_activa(),
                 ),
             )
         )
@@ -376,6 +412,9 @@ class VentanaPrincipalSispru(QMainWindow):
         guardo_apu = not self.mod_apu.datos_de_ejemplo
         guardo_presupuesto = not self.mod_presupuesto.datos_de_ejemplo
         res_apu = self.mod_apu.recalcular()
+        aviso_unidad = validar_unidad(
+            self._disciplina_activa(), self.mod_apu.entrada_unidad.text()
+        )
         if guardo_apu:
             guardar_apu_en_bd(
                 self._motor, res_apu, base_id=self.mod_base_precios.base_activa_id
@@ -436,6 +475,7 @@ class VentanaPrincipalSispru(QMainWindow):
             )
 
         self.mod_base_precios.recargar_contenido_base()
+        self._lbl_guardado.setText("Guardado")
 
         aviso_demo = (
             ""
@@ -447,6 +487,7 @@ class VentanaPrincipalSispru(QMainWindow):
             )
             else " (los datos de ejemplo no se guardaron)"
         )
+        texto_unidad = f" Aviso: {aviso_unidad}" if aviso_unidad else ""
         presupuesto = self.mod_presupuesto.ultimo_resultado
         if presupuesto is not None:
             evaluacion = evaluar_procedimiento_obra(presupuesto.total_general)
@@ -459,12 +500,12 @@ class VentanaPrincipalSispru(QMainWindow):
             self.statusBar().showMessage(
                 "Guardado en SQLite: APU, presupuesto, cronograma y fórmula de "
                 f"'{self._nombre_proyecto_activo}'. Procedimiento: "
-                f"{evaluacion.procedimiento_sugerido}.{aviso_demo}"
+                f"{evaluacion.procedimiento_sugerido}.{aviso_demo}{texto_unidad}"
             )
         else:
             self.statusBar().showMessage(
                 "Guardado en SQLite: APU, presupuesto, cronograma y fórmula de "
-                f"'{self._nombre_proyecto_activo}'.{aviso_demo}"
+                f"'{self._nombre_proyecto_activo}'.{aviso_demo}{texto_unidad}"
             )
 
     def aceptar_datos_de_ejemplo(self) -> None:
@@ -496,8 +537,135 @@ class VentanaPrincipalSispru(QMainWindow):
 
         self._cargar_datos_proyecto_activo()
 
+    def _actualizar_contexto_estado(self, *_args) -> None:
+        """Muestra proyecto y disciplina en la barra de estado."""
+        self._lbl_contexto.setText(
+            f"{self._nombre_proyecto_activo} · {self._disciplina_activa()}"
+        )
+
+    def _comandos_disponibles(self) -> list[Comando]:
+        """Catálogo de acciones para la paleta Ctrl+K."""
+        comandos = [
+            Comando("Guardar todo", "Archivo", "Ctrl+S", self.guardar_todo_en_bd),
+            Comando(
+                "Nuevo proyecto guiado",
+                "Archivo",
+                "",
+                self._nuevo_proyecto_guiado,
+            ),
+            Comando(
+                "Importar desde Excel",
+                "Archivo",
+                "",
+                self.accion_importar_excel.trigger,
+            ),
+            Comando(
+                "Guardar plantilla de importación",
+                "Archivo",
+                "",
+                self.accion_plantilla_excel.trigger,
+            ),
+            Comando("Cargar semillas de rubros", "Archivo", "", self._cargar_semillas),
+            Comando(
+                "Exportar proyecto",
+                "Archivo",
+                "",
+                self._exportar_proyecto_dialogo,
+            ),
+            Comando(
+                "Importar proyecto",
+                "Archivo",
+                "",
+                self._importar_proyecto_dialogo,
+            ),
+            Comando(
+                "Abrir plantillas de reportes",
+                "Archivo",
+                "",
+                self._abrir_plantillas_reportes,
+            ),
+            Comando(
+                "Exportar presupuesto a PDF",
+                "Reportes",
+                "",
+                self.accion_pres_pdf.trigger,
+            ),
+            Comando(
+                "Exportar presupuesto a Excel",
+                "Reportes",
+                "",
+                self.accion_pres_excel.trigger,
+            ),
+            Comando("Exportar APU a PDF", "Reportes", "", self.accion_apu_pdf.trigger),
+            Comando(
+                "Exportar APU a Excel",
+                "Reportes",
+                "",
+                self.accion_apu_excel.trigger,
+            ),
+            Comando(
+                "Exportar cronograma a PDF",
+                "Reportes",
+                "",
+                self.accion_cron_pdf.trigger,
+            ),
+            Comando(
+                "Exportar cronograma a Excel",
+                "Reportes",
+                "",
+                self.accion_cron_excel.trigger,
+            ),
+            Comando(
+                "Exportar fórmula a Excel",
+                "Reportes",
+                "",
+                self.accion_reajuste_excel.trigger,
+            ),
+            Comando(
+                "Abrir ayuda contextual",
+                "Ayuda",
+                "F1",
+                self.abrir_ayuda_contextual,
+            ),
+            Comando(
+                "Guía de reportes",
+                "Ayuda",
+                "",
+                lambda: self.abrir_ayuda_tema("reportes"),
+            ),
+        ]
+        for indice in range(self.pestanas.count()):
+            comandos.append(
+                Comando(
+                    f"Ir a {self.pestanas.tabText(indice)}",
+                    "Navegación",
+                    "",
+                    lambda posicion=indice: self.pestanas.setCurrentIndex(posicion),
+                )
+            )
+        return comandos
+
+    def abrir_paleta_comandos(self) -> None:
+        """Abre la paleta Ctrl+K y ejecuta el comando elegido."""
+        dialogo = DialogoPaletaComandos(self, self._comandos_disponibles())
+        if not dialogo.exec():
+            return
+        comando = dialogo.comando_seleccionado()
+        if comando is not None:
+            comando.accion()
+
+    def _disciplina_activa(self) -> str:
+        """Disciplina del proyecto activo, según el selector de proyectos."""
+        return self.mod_proyectos.combo_disciplina.currentData() or "CIVIL"
+
     def _cargar_datos_proyecto_activo(self) -> None:
         """Carga presupuesto, cronograma y fórmula del proyecto activo en sus módulos."""
+        disciplina = disciplina_de_proyecto(self._motor, self._proyecto_activo_id)
+        posicion = self.mod_proyectos.combo_disciplina.findData(disciplina)
+        self.mod_proyectos.combo_disciplina.setCurrentIndex(
+            posicion if posicion >= 0 else 0
+        )
+
         pres_bd = cargar_presupuesto_de_bd(self._motor, proyecto_id=self._proyecto_activo_id)
         if pres_bd is not None:
             caps, ind = pres_bd
@@ -524,6 +692,8 @@ class VentanaPrincipalSispru(QMainWindow):
             )
             if planilla_bd is not None:
                 self.mod_reajuste.cargar_planilla_desde_bd(planilla_bd)
+
+        self._actualizar_contexto_estado()
 
     def _cambiar_numero_planilla(self, numero: int) -> None:
         """Carga la planilla indicada o deja el módulo vacío si aún no existe."""
@@ -587,6 +757,82 @@ class VentanaPrincipalSispru(QMainWindow):
         self.mod_proyectos.recargar()
         self.cambiar_proyecto_activo(nuevo_id, f"Proyecto importado {nuevo_id}")
         self.statusBar().showMessage("Proyecto importado correctamente.")
+
+    def _nuevo_proyecto_guiado(self) -> None:
+        """Abre el asistente de tres pasos y crea el proyecto."""
+        sugerido = f"PROY-{len(listar_proyectos(self._motor)) + 1:03d}"
+        asistente = AsistenteProyecto(
+            self, listar_disciplinas(self._motor), sugerido
+        )
+        if not asistente.exec():
+            return
+        datos = asistente.datos()
+        try:
+            proyecto_id = self.crear_proyecto_guiado(datos)
+        except ValueError as exc:
+            QMessageBox.warning(self, "No se pudo crear el proyecto", str(exc))
+            return
+        self.mod_proyectos.recargar()
+        self.mod_base_precios.recargar_bases()
+        self.cambiar_proyecto_activo(proyecto_id, str(datos["nombre"]))
+
+    def crear_proyecto_guiado(self, datos: dict[str, object]) -> int:
+        """Crea el proyecto desde el asistente; los datos ya vienen validados.
+
+        Raises:
+            ValueError: si faltan datos o el identificador ya existe.
+        """
+        identificador = str(datos.get("identificador", "")).strip()
+        nombre = str(datos.get("nombre", "")).strip()
+        if not identificador or not nombre:
+            raise ValueError("El identificador y el nombre son obligatorios.")
+        existentes = {proyecto.identificador for proyecto in listar_proyectos(self._motor)}
+        if identificador in existentes:
+            raise ValueError(
+                f"Ya existe un proyecto con el identificador '{identificador}'."
+            )
+        proyecto_id = guardar_proyecto(
+            self._motor,
+            identificador=identificador,
+            nombre=nombre,
+            ubicacion=str(datos.get("ubicacion", "")),
+            contratista=str(datos.get("contratista", "")),
+            disciplina=str(datos.get("disciplina", "CIVIL")),
+        )
+        if bool(datos.get("cargar_semillas")):
+            importar_semillas(self._motor)
+        return proyecto_id
+
+    def _cargar_semillas(self) -> None:
+        """Carga los rubros típicos por disciplina en la base de precios."""
+        respuesta = QMessageBox.question(
+            self,
+            "Cargar semillas de rubros",
+            "Se agregarán o actualizarán los rubros típicos de obra civil, "
+            "eléctrica y telecom en la base de precios.\n\n"
+            "Los rubros existentes con el mismo código se actualizan, no se duplican."
+            "\n\n¿Continuar?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+        )
+        if respuesta != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            resultados = importar_semillas(self._motor)
+        except (ValueError, FileNotFoundError) as exc:
+            QMessageBox.critical(self, "No se pudieron cargar", str(exc))
+            return
+        total = sum(resultado.apus_importados for resultado in resultados)
+        self.mod_base_precios.recargar_bases()
+        self.mod_base_precios.recargar_apus()
+        self.statusBar().showMessage(
+            f"Semillas cargadas: {total} rubros en {len(resultados)} archivos."
+        )
+        QMessageBox.information(
+            self,
+            "Semillas cargadas",
+            f"Se importaron {total} rubros típicos.\n"
+            "Los rubros comunes quedaron visibles para las tres disciplinas.",
+        )
 
     def _abrir_plantillas_reportes(self) -> None:
         """Abre en el explorador la carpeta de plantillas de reportes."""

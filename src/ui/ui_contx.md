@@ -51,4 +51,8 @@ flowchart TD
   por código en `barra_planilla` (sin tocar el `.ui`).
 - Menú Archivo: **Abrir plantillas de reportes**, **Exportar proyecto…**,
   **Importar proyecto…**. Menú Reportes: **Guía de reportes**.
-- Icono de ventana cargado desde `recursos/sispru.ico`.
+- Icono de ventana cargado desde `iconos/sispru.ico`.
+- **Paleta de comandos `Ctrl+K`** (`src/ui/paleta_comandos.py`): filtra y devuelve
+  el comando; la ventana lo ejecuta. Incluye navegación a las 8 pestañas.
+- Barra de estado con **proyecto · disciplina** y estado de guardado, actualizada
+  al cambiar de proyecto o de disciplina.

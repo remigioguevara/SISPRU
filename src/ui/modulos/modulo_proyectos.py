@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDateEdit,
     QDoubleSpinBox,
+    QFormLayout,
     QHeaderView,
     QLabel,
     QLineEdit,
@@ -27,6 +28,7 @@ from src.datos.repositorios import (
     duplicar_proyecto,
     eliminar_proyecto,
     guardar_proyecto,
+    listar_disciplinas,
     listar_proyectos,
 )
 from src.nucleo.reajuste import calcular_fecha_base_b0
@@ -82,12 +84,28 @@ class ModuloProyectosWidget(QWidget):
         )
         self.lbl_estado: QLabel = self._ui.findChild(QLabel, "lbl_estado_proyectos")
 
+        self._insertar_combo_disciplina()
+
         self.fecha_cierre.setDate(QDate.currentDate())
         self._actualizar_etiqueta_b0()
 
         self._configurar_tabla()
         self._conectar_senales()
         self.recargar()
+
+    def _insertar_combo_disciplina(self) -> None:
+        """Añade el selector jerárquico de disciplina al formulario del proyecto."""
+        self.combo_disciplina = QComboBox(self)
+        self._cargar_disciplinas()
+        formulario = self._ui.findChild(QFormLayout, "form_proyecto")
+        if formulario is not None:
+            formulario.addRow("Disciplina:", self.combo_disciplina)
+
+    def _cargar_disciplinas(self) -> None:
+        self.combo_disciplina.clear()
+        for codigo, nombre, _padre in listar_disciplinas(self._motor):
+            sangria = "    " * codigo.count(".")
+            self.combo_disciplina.addItem(f"{sangria}{nombre}", codigo)
 
     def _configurar_tabla(self) -> None:
         self.tabla.setColumnCount(5)
@@ -141,6 +159,8 @@ class ModuloProyectosWidget(QWidget):
         self.entrada_contratista.setText(p.contratista)
         self.entrada_fiscalizador.setText(p.fiscalizador)
         self.combo_estado.setCurrentText(p.estado)
+        posicion = self.combo_disciplina.findData(p.disciplina)
+        self.combo_disciplina.setCurrentIndex(posicion if posicion >= 0 else 0)
         self.spin_indirectos.setValue(float(p.porcentaje_indirectos))
         self.entrada_cpc.setText(p.codigo_cpc)
         self.combo_procedimiento.setCurrentText(p.tipo_procedimiento)
@@ -166,6 +186,8 @@ class ModuloProyectosWidget(QWidget):
         self.entrada_contratista.clear()
         self.entrada_fiscalizador.clear()
         self.combo_estado.setCurrentText("EN OFERTA")
+        posicion = self.combo_disciplina.findData("CIVIL")
+        self.combo_disciplina.setCurrentIndex(posicion if posicion >= 0 else 0)
         self.spin_indirectos.setValue(20.0)
         self.entrada_cpc.clear()
         self.combo_procedimiento.setCurrentText("LICITACION_OBRA")
@@ -197,6 +219,7 @@ class ModuloProyectosWidget(QWidget):
             contratista=self.entrada_contratista.text(),
             fiscalizador=self.entrada_fiscalizador.text(),
             estado=self.combo_estado.currentText(),
+            disciplina=self.combo_disciplina.currentData() or "CIVIL",
             porcentaje_indirectos=Decimal(f"{self.spin_indirectos.value():.4f}"),
             proyecto_id=self._proyecto_editando_id,
             codigo_cpc=self.entrada_cpc.text(),

@@ -1,0 +1,102 @@
+{
+  "disciplina": "TELECOM",
+  "descripcion": "Rubros típicos de fibra óptica y comunicaciones. Tarifas ilustrativas en USD.",
+  "rubros": [
+    {
+      "codigo": "TEL-001",
+      "descripcion": "Punto de datos CAT6 con faceplate",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-UTP-CAT6", "descripcion": "Cable UTP CAT6", "unidad": "m", "cantidad": "15.00", "tarifa": "0.45"},
+        {"grupo": "MAT", "codigo": "MAT-JACK-CAT6", "descripcion": "Jack CAT6", "unidad": "u", "cantidad": "1.00", "tarifa": "3.20"},
+        {"grupo": "MAT", "codigo": "MAT-FACEPLATE", "descripcion": "Faceplate", "unidad": "u", "cantidad": "1.00", "tarifa": "1.50"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-TEL", "descripcion": "Técnico de telecomunicaciones", "unidad": "h", "cantidad": "0.60", "tarifa": "6.00"}
+      ]
+    },
+    {
+      "codigo": "TEL-002",
+      "descripcion": "Acometida de fibra óptica en ducto",
+      "unidad": "m",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-FO-DROP", "descripcion": "Fibra óptica drop", "unidad": "m", "cantidad": "1.00", "tarifa": "0.35"},
+        {"grupo": "MAT", "codigo": "MAT-DUCTO-FO", "descripcion": "Ducto para fibra", "unidad": "m", "cantidad": "1.00", "tarifa": "0.50"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-TEL", "descripcion": "Técnico de telecomunicaciones", "unidad": "h", "cantidad": "0.05", "tarifa": "6.00"}
+      ]
+    },
+    {
+      "codigo": "TEL-003",
+      "descripcion": "Empalme de fibra óptica por fusión",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-PROT-FO", "descripcion": "Protector de fusión", "unidad": "u", "cantidad": "1.00", "tarifa": "1.20"},
+        {"grupo": "EQ", "codigo": "EQ-FUSIONADORA", "descripcion": "Fusionadora de fibra", "unidad": "h", "cantidad": "0.25", "tarifa": "12.00"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-FO", "descripcion": "Técnico de fibra óptica", "unidad": "h", "cantidad": "0.50", "tarifa": "8.00"}
+      ]
+    },
+    {
+      "codigo": "TEL-004",
+      "descripcion": "Rack de comunicaciones de 42U",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-RACK-42U", "descripcion": "Rack 42U", "unidad": "u", "cantidad": "1.00", "tarifa": "220.00"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-TEL", "descripcion": "Técnico de telecomunicaciones", "unidad": "h", "cantidad": "4.00", "tarifa": "6.00"}
+      ]
+    },
+    {
+      "codigo": "TEL-005",
+      "descripcion": "Patch panel CAT6 de 24 puertos",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-PATCH-24", "descripcion": "Patch panel 24 puertos", "unidad": "u", "cantidad": "1.00", "tarifa": "65.00"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-TEL", "descripcion": "Técnico de telecomunicaciones", "unidad": "h", "cantidad": "1.50", "tarifa": "6.00"}
+      ]
+    },
+    {
+      "codigo": "TEL-006",
+      "descripcion": "Bandeja portacables de 30 cm",
+      "unidad": "m",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-BANDEJA", "descripcion": "Bandeja portacables", "unidad": "m", "cantidad": "1.00", "tarifa": "7.50"},
+        {"grupo": "MAT", "codigo": "MAT-SOPORTE-BAN", "descripcion": "Soporte para bandeja", "unidad": "u", "cantidad": "0.50", "tarifa": "2.20"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-TEL", "descripcion": "Técnico de telecomunicaciones", "unidad": "h", "cantidad": "0.20", "tarifa": "6.00"}
+      ]
+    },
+    {
+      "codigo": "TEL-007",
+      "descripcion": "Canaleta plástica 60 x 40 mm",
+      "unidad": "m",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-CANALETA", "descripcion": "Canaleta 60 x 40", "unidad": "m", "cantidad": "1.00", "tarifa": "2.40"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-TEL", "descripcion": "Técnico de telecomunicaciones", "unidad": "h", "cantidad": "0.10", "tarifa": "5.50"}
+      ]
+    },
+    {
+      "codigo": "TEL-008",
+      "descripcion": "Caja de paso 20 x 20 cm",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-CAJA-20", "descripcion": "Caja de paso 20 x 20", "unidad": "u", "cantidad": "1.00", "tarifa": "4.50"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-TEL", "descripcion": "Técnico de telecomunicaciones", "unidad": "h", "cantidad": "0.30", "tarifa": "5.50"}
+      ]
+    },
+    {
+      "codigo": "TEL-009",
+      "descripcion": "Certificación de enlace CAT6",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "EQ", "codigo": "EQ-CERTIFICADOR", "descripcion": "Certificador de red", "unidad": "h", "cantidad": "0.50", "tarifa": "15.00"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-TEL", "descripcion": "Técnico de telecomunicaciones", "unidad": "h", "cantidad": "0.30", "tarifa": "6.00"}
+      ]
+    },
+    {
+      "codigo": "TEL-010",
+      "descripcion": "Poste de telecomunicaciones de 8 m",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-POSTE-8", "descripcion": "Poste de 8 m", "unidad": "u", "cantidad": "1.00", "tarifa": "150.00"},
+        {"grupo": "MO", "codigo": "MO-TECNICO-TEL", "descripcion": "Técnico de telecomunicaciones", "unidad": "h", "cantidad": "3.00", "tarifa": "6.00"},
+        {"grupo": "EQ", "codigo": "EQ-EXCAVADORA", "descripcion": "Excavadora", "unidad": "h", "cantidad": "1.00", "tarifa": "25.00"}
+      ]
+    }
+  ]
+}

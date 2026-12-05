@@ -15,6 +15,7 @@ from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Tabl
 
 from src.nucleo.apu import ResultadoApu
 from src.nucleo.cronograma import ResultadoCronograma
+from src.nucleo.disciplinas import norma_de_disciplina
 from src.nucleo.etiquetas import etiqueta_grupo
 from src.nucleo.jerarquia import recorrer_capitulos
 from src.nucleo.presupuesto import CapituloCalculado, ResultadoPresupuesto
@@ -235,6 +236,7 @@ def generar_pdf_presupuesto(
     ruta_salida: Path | str,
     codigo_cpc: str = "",
     fecha_base_b0: str = "",
+    disciplina: str = "",
     membrete: Membrete | None = None,
 ) -> Path:
     """Genera el reporte PDF de la Tabla de Descripción de Rubros y Presupuesto de Obra."""
@@ -249,6 +251,10 @@ def generar_pdf_presupuesto(
         meta_extra += f" &nbsp;&nbsp;|&nbsp;&nbsp; <b>CPC:</b> {codigo_cpc}"
     if fecha_base_b0:
         meta_extra += f" &nbsp;&nbsp;|&nbsp;&nbsp; <b>Fecha Base B0:</b> {fecha_base_b0}"
+    if disciplina:
+        norma = norma_de_disciplina(disciplina)
+        etiqueta = f"{disciplina} · {norma}" if norma else disciplina
+        meta_extra += f" &nbsp;&nbsp;|&nbsp;&nbsp; <b>Disciplina:</b> {etiqueta}"
     elementos = [
         Paragraph("SISPRU — TABLA DE DESCRIPCIÓN DE RUBROS Y PRESUPUESTO DE OBRA", titulo_st),
         Paragraph(f"<b>Obra / Proceso:</b> {nombre_proyecto}{meta_extra}", sub_st),

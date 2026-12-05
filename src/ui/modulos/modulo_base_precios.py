@@ -8,6 +8,7 @@ from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (
     QComboBox,
     QDoubleSpinBox,
+    QHBoxLayout,
     QHeaderView,
     QInputDialog,
     QLabel,
@@ -24,17 +25,21 @@ from sqlalchemy.exc import IntegrityError
 from src.datos.repositorios import (
     ResumenApu,
     ResumenRecurso,
+    asignar_disciplinas_apu,
     crear_base_precios,
+    disciplinas_de_apu,
     eliminar_apu,
     eliminar_recurso,
     guardar_recurso,
-    listar_apus,
+    listar_apus_por_disciplina,
     listar_bases_precios,
+    listar_disciplinas,
     listar_recursos,
     recalcular_base_precios,
 )
 from src.nucleo.etiquetas import GRUPOS, etiqueta_grupo
 from src.ui.cargador_ui import cargar_ui_en_widget
+from src.ui.modulos.dialogo_disciplinas import DialogoDisciplinas
 
 
 class ModuloBasePreciosWidget(QWidget):
@@ -93,10 +98,36 @@ class ModuloBasePreciosWidget(QWidget):
         )
         self.tabla_apus: QTableWidget = self._ui.findChild(QTableWidget, "tabla_biblioteca_apus")
 
+        self._insertar_filtro_disciplina()
         self._configurar_combos_grupo()
         self._configurar_tablas()
         self._conectar_senales()
         self.recargar_bases()
+
+    def _insertar_filtro_disciplina(self) -> None:
+        """Añade el filtro por disciplina y el botón de etiquetado sobre la biblioteca."""
+        self.combo_disciplina = QComboBox(self)
+        self.combo_disciplina.addItem("Todas las disciplinas", "")
+        for codigo, nombre, _padre in listar_disciplinas(self._motor):
+            sangria = "    " * codigo.count(".")
+            self.combo_disciplina.addItem(f"{sangria}{nombre}", codigo)
+        self.btn_disciplinas = QPushButton("Etiquetar disciplinas", self)
+
+        contenedor = QWidget(self)
+        fila = QHBoxLayout(contenedor)
+        fila.addWidget(QLabel("Disciplina:"))
+        fila.addWidget(self.combo_disciplina)
+        fila.addWidget(self.btn_disciplinas)
+        fila.addStretch()
+
+        padre_tabla = self.tabla_apus.parentWidget()
+        diseno_tabla = padre_tabla.layout() if padre_tabla is not None else None
+        if diseno_tabla is not None:
+            indice = diseno_tabla.indexOf(self.tabla_apus)
+            if indice >= 0:
+                diseno_tabla.insertWidget(indice, contenedor)
+            else:
+                diseno_tabla.addWidget(contenedor)
 
     def _configurar_combos_grupo(self) -> None:
         """Muestra etiquetas legibles y conserva el código del grupo como dato."""
@@ -139,6 +170,8 @@ class ModuloBasePreciosWidget(QWidget):
         self.btn_eliminar_rec.clicked.connect(self.eliminar_recurso_actual)
 
         self.entrada_buscar_apu.textChanged.connect(self.recargar_apus)
+        self.combo_disciplina.currentIndexChanged.connect(self.recargar_apus)
+        self.btn_disciplinas.clicked.connect(self._etiquetar_disciplinas)
         self.btn_abrir_apu.clicked.connect(self.abrir_apu_seleccionado)
         self.tabla_apus.cellDoubleClicked.connect(lambda _r, _c: self.abrir_apu_seleccionado())
         self.btn_eliminar_apu.clicked.connect(self.eliminar_apu_seleccionado)
@@ -184,8 +217,11 @@ class ModuloBasePreciosWidget(QWidget):
     def recargar_apus(self) -> None:
         if not self._bases:
             return
-        self._apus = listar_apus(
-            self._motor, self.base_activa_id, filtro=self.entrada_buscar_apu.text()
+        self._apus = listar_apus_por_disciplina(
+            self._motor,
+            self.base_activa_id,
+            self.combo_disciplina.currentData() or None,
+            filtro=self.entrada_buscar_apu.text(),
         )
         self.tabla_apus.setRowCount(len(self._apus))
         for i, a in enumerate(self._apus):
@@ -197,6 +233,25 @@ class ModuloBasePreciosWidget(QWidget):
         self.lbl_estado.setText(
             f"Base activa: {len(self._recursos)} recursos | {len(self._apus)} APUs registrados."
         )
+
+    def _etiquetar_disciplinas(self) -> None:
+        """Abre el diálogo para etiquetar el rubro seleccionado."""
+        fila = self.tabla_apus.currentRow()
+        if fila < 0 or fila >= len(self._apus):
+            QMessageBox.information(
+                self, "Sin selección", "Seleccione un rubro de la biblioteca."
+            )
+            return
+        apu = self._apus[fila]
+        dialogo = DialogoDisciplinas(
+            self,
+            listar_disciplinas(self._motor),
+            disciplinas_de_apu(self._motor, apu.id),
+        )
+        if not dialogo.exec():
+            return
+        asignar_disciplinas_apu(self._motor, apu.id, dialogo.seleccionadas())
+        self.recargar_apus()
 
     def _al_seleccionar_recurso(self) -> None:
         fila = self.tabla_recursos.currentRow()

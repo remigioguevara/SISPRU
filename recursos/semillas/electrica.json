@@ -1,0 +1,107 @@
+{
+  "disciplina": "ELECTRICA",
+  "descripcion": "Rubros típicos de instalaciones eléctricas. Tarifas ilustrativas en USD.",
+  "rubros": [
+    {
+      "codigo": "ELE-001",
+      "descripcion": "Punto de luz sencillo con tubería EMT",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-CABLE-THHN12", "descripcion": "Cable THHN 12 AWG", "unidad": "m", "cantidad": "12.00", "tarifa": "0.55"},
+        {"grupo": "MAT", "codigo": "MAT-TUBO-EMT", "descripcion": "Tubería EMT 1/2\"", "unidad": "m", "cantidad": "3.00", "tarifa": "1.10"},
+        {"grupo": "MAT", "codigo": "MAT-CAJA-OCTO", "descripcion": "Caja octogonal", "unidad": "u", "cantidad": "1.00", "tarifa": "0.90"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "0.50", "tarifa": "5.00"}
+      ]
+    },
+    {
+      "codigo": "ELE-002",
+      "descripcion": "Salida de tomacorriente doble polarizado",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-CABLE-THHN14", "descripcion": "Cable THHN 14 AWG", "unidad": "m", "cantidad": "10.00", "tarifa": "0.40"},
+        {"grupo": "MAT", "codigo": "MAT-TUBO-EMT", "descripcion": "Tubería EMT 1/2\"", "unidad": "m", "cantidad": "3.00", "tarifa": "1.10"},
+        {"grupo": "MAT", "codigo": "MAT-TOMACORRIENTE", "descripcion": "Tomacorriente doble", "unidad": "u", "cantidad": "1.00", "tarifa": "2.50"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "0.40", "tarifa": "5.00"}
+      ]
+    },
+    {
+      "codigo": "ELE-003",
+      "descripcion": "Tablero de distribución de 8 circuitos",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-TABLERO-8", "descripcion": "Tablero 8 circuitos", "unidad": "u", "cantidad": "1.00", "tarifa": "85.00"},
+        {"grupo": "MAT", "codigo": "MAT-BREAKER", "descripcion": "Breaker monofásico", "unidad": "u", "cantidad": "8.00", "tarifa": "7.50"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "3.00", "tarifa": "5.00"}
+      ]
+    },
+    {
+      "codigo": "ELE-004",
+      "descripcion": "Acometida aérea 2 x 8 AWG",
+      "unidad": "m",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-CABLE-2X8", "descripcion": "Cable 2 x 8 AWG", "unidad": "m", "cantidad": "1.00", "tarifa": "1.80"},
+        {"grupo": "MAT", "codigo": "MAT-TUBO-GALV", "descripcion": "Tubo galvanizado", "unidad": "m", "cantidad": "1.00", "tarifa": "1.20"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "0.15", "tarifa": "5.00"}
+      ]
+    },
+    {
+      "codigo": "ELE-005",
+      "descripcion": "Puesta a tierra con varilla copperweld",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-VARILLA-CU", "descripcion": "Varilla copperweld 5/8\"", "unidad": "u", "cantidad": "1.00", "tarifa": "18.00"},
+        {"grupo": "MAT", "codigo": "MAT-CABLE-8", "descripcion": "Cable desnudo 8 AWG", "unidad": "m", "cantidad": "3.00", "tarifa": "0.90"},
+        {"grupo": "MAT", "codigo": "MAT-CONECTOR", "descripcion": "Conector de varilla", "unidad": "u", "cantidad": "1.00", "tarifa": "3.50"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "1.50", "tarifa": "5.50"}
+      ]
+    },
+    {
+      "codigo": "ELE-006",
+      "descripcion": "Canalización EMT 1/2\" con uniones",
+      "unidad": "m",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-TUBO-EMT", "descripcion": "Tubería EMT 1/2\"", "unidad": "m", "cantidad": "1.00", "tarifa": "1.10"},
+        {"grupo": "MAT", "codigo": "MAT-UNION-EMT", "descripcion": "Unión EMT", "unidad": "u", "cantidad": "0.30", "tarifa": "0.60"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "0.08", "tarifa": "5.00"}
+      ]
+    },
+    {
+      "codigo": "ELE-007",
+      "descripcion": "Cableado THHN 12 AWG en tubería existente",
+      "unidad": "m",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-CABLE-THHN12", "descripcion": "Cable THHN 12 AWG", "unidad": "m", "cantidad": "1.00", "tarifa": "0.55"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "0.02", "tarifa": "5.00"}
+      ]
+    },
+    {
+      "codigo": "ELE-008",
+      "descripcion": "Luminaria LED panel 60 x 60 cm, 40 W",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-LUM-LED", "descripcion": "Panel LED 40 W", "unidad": "u", "cantidad": "1.00", "tarifa": "38.00"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "0.60", "tarifa": "5.00"}
+      ]
+    },
+    {
+      "codigo": "ELE-009",
+      "descripcion": "Circuito ramal 2 x 12 AWG con tubería",
+      "unidad": "m",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-CABLE-THHN12", "descripcion": "Cable THHN 12 AWG", "unidad": "m", "cantidad": "2.00", "tarifa": "0.55"},
+        {"grupo": "MAT", "codigo": "MAT-TUBO-EMT", "descripcion": "Tubería EMT 1/2\"", "unidad": "m", "cantidad": "1.00", "tarifa": "1.10"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "0.10", "tarifa": "5.00"}
+      ]
+    },
+    {
+      "codigo": "ELE-010",
+      "descripcion": "Medidor eléctrico monofásico con base",
+      "unidad": "u",
+      "componentes": [
+        {"grupo": "MAT", "codigo": "MAT-MEDIDOR", "descripcion": "Medidor monofásico", "unidad": "u", "cantidad": "1.00", "tarifa": "45.00"},
+        {"grupo": "MAT", "codigo": "MAT-BASE-MEDIDOR", "descripcion": "Base para medidor", "unidad": "u", "cantidad": "1.00", "tarifa": "12.00"},
+        {"grupo": "MO", "codigo": "MO-ELECTRICISTA", "descripcion": "Electricista", "unidad": "h", "cantidad": "2.00", "tarifa": "5.50"}
+      ]
+    }
+  ]
+}
