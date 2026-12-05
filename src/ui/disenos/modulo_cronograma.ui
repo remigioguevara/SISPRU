@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ModuloCronograma</class>
+ <widget class="QWidget" name="ModuloCronograma">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Cronograma de Obra, Gantt y Curva S</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout_principal_cronograma">
+   <item>
+    <layout class="QHBoxLayout" name="barra_superior_cronograma">
+     <item>
+      <widget class="QLabel" name="lbl_fecha_inicio_cron">
+       <property name="text"><string>Inicio Proyecto:</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDateEdit" name="fecha_inicio_cronograma">
+       <property name="calendarPopup"><bool>true</bool></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="chk_sabado_laborable">
+       <property name="text"><string>Sábado laborable</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_agregar_actividad_cron">
+       <property name="text"><string>+ Actividad</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_eliminar_actividad_cron">
+       <property name="text"><string>Eliminar</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_calcular_cronograma">
+       <property name="text"><string>Calcular Gantt y Curva S</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="espaciador_cron">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="lbl_resumen_cronograma">
+       <property name="text"><string>Duración: 0 días hábiles | Total: 0.00 USD</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="subpestanas_cronograma">
+     <widget class="QWidget" name="tab_actividades_y_feriados">
+      <attribute name="title"><string>1. Actividades y Calendario</string></attribute>
+      <layout class="QVBoxLayout" name="layout_tab_act">
+       <item>
+        <widget class="QSplitter" name="divisor_act_feriados">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <widget class="QTableWidget" name="tabla_actividades_cronograma">
+          <property name="alternatingRowColors"><bool>true</bool></property>
+         </widget>
+         <widget class="QGroupBox" name="grupo_feriados">
+          <property name="maximumSize"><size><width>260</width><height>16777215</height></size></property>
+          <property name="title"><string>Feriados / No Laborables</string></property>
+          <layout class="QVBoxLayout" name="layout_feriados">
+           <item>
+            <layout class="QHBoxLayout" name="barra_feriado">
+             <item>
+              <widget class="QDateEdit" name="fecha_nuevo_feriado">
+               <property name="calendarPopup"><bool>true</bool></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_agregar_feriado">
+               <property name="text"><string>+ Agregar</string></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QListWidget" name="lista_feriados"/>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_quitar_feriado">
+             <property name="text"><string>Quitar Feriado</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_gantt_visual">
+      <attribute name="title"><string>2. Diagrama de Gantt</string></attribute>
+      <layout class="QVBoxLayout" name="layout_tab_gantt">
+       <item>
+        <widget class="QWidget" name="contenedor_grafico_gantt"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_valorado_curva_s">
+      <attribute name="title"><string>3. Cronograma Valorado y Curva S</string></attribute>
+      <layout class="QVBoxLayout" name="layout_tab_curva">
+       <item>
+        <widget class="QSplitter" name="divisor_inferior_cronograma">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <widget class="QTableWidget" name="tabla_periodos_valorado">
+          <property name="alternatingRowColors"><bool>true</bool></property>
+         </widget>
+         <widget class="QWidget" name="contenedor_grafico_curva_s"/>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

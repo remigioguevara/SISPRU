@@ -1,0 +1,14 @@
+{
+  "entidad": "Gobierno Autónomo Descentralizado Municipal de Ejemplo",
+  "ruc": "0190000000001",
+  "direccion": "Av. Principal y Calle Secundaria, Cuenca",
+  "telefono": "07 000 0000",
+  "email": "obras@entidad.gob.ec",
+  "logo": "",
+  "pie": "Documento generado por SISPRU · Uso interno",
+  "firmas": [
+    { "rol": "Elaboró", "nombre": "", "cargo": "Ingeniero Civil" },
+    { "rol": "Revisó", "nombre": "", "cargo": "Fiscalizador" },
+    { "rol": "Aprobó", "nombre": "", "cargo": "Director de Obras Públicas" }
+  ]
+}

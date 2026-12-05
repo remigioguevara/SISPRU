@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ModuloReajuste</class>
+ <widget class="QWidget" name="ModuloReajuste">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Fórmula Polinómica, Cuadrilla Tipo y Planillas</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout_principal_reajuste">
+   <item>
+    <widget class="QTabWidget" name="subpestanas_reajuste">
+     <widget class="QWidget" name="tab_formula_polinomica">
+      <attribute name="title"><string>1. Fórmula Polinómica y Reajuste</string></attribute>
+      <layout class="QVBoxLayout" name="layout_tab_formula">
+       <item>
+        <layout class="QHBoxLayout" name="barra_superior_reajuste">
+         <item><widget class="QLabel" name="lbl_monto_planilla"><property name="text"><string>Valor Planilla Base P0 (USD):</string></property></widget></item>
+         <item>
+          <widget class="QDoubleSpinBox" name="spin_valor_planilla_base">
+           <property name="maximum"><double>999999999.990000009536743</double></property>
+           <property name="value"><double>50000.000000000000000</double></property>
+          </widget>
+         </item>
+         <item><widget class="QPushButton" name="btn_generar_desde_presupuesto"><property name="text"><string>Generar desde Presupuesto</string></property></widget></item>
+         <item><widget class="QPushButton" name="btn_calcular_reajuste"><property name="text"><string>Calcular Fórmula y Reajuste</string></property></widget></item>
+         <item><spacer name="espaciador_reajuste"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tabla_formula_polinomica">
+         <property name="alternatingRowColors"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="barra_resultados_reajuste">
+         <item><widget class="QLabel" name="lbl_suma_coeficientes"><property name="text"><string>Σ Coeficientes: 1.000</string></property></widget></item>
+         <item><widget class="QLabel" name="lbl_factor_reajuste"><property name="text"><string>Factor Fr: 1.000000</string></property></widget></item>
+         <item><widget class="QLabel" name="lbl_valor_reajustado"><property name="text"><string>Valor Reajustado Pr: 0.00 USD</string></property></widget></item>
+         <item><widget class="QLabel" name="lbl_monto_reajuste"><property name="text"><string>Reajuste Neto R: 0.00 USD</string></property></widget></item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_cuadrilla_tipo">
+      <attribute name="title"><string>2. Cuadrilla Tipo (Término B)</string></attribute>
+      <layout class="QVBoxLayout" name="layout_tab_cuadrilla">
+       <item>
+        <layout class="QHBoxLayout" name="barra_cuadrilla">
+         <item><widget class="QPushButton" name="btn_calcular_cuadrilla"><property name="text"><string>Recalcular Cuadrilla Tipo</string></property></widget></item>
+         <item><spacer name="espaciador_cuad"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+         <item><widget class="QLabel" name="lbl_suma_cuadrilla"><property name="text"><string>Σ Cuadrilla Tipo: 1.000</string></property></widget></item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tabla_cuadrilla_tipo">
+         <property name="alternatingRowColors"><bool>true</bool></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_planillas_ejecucion">
+      <attribute name="title"><string>3. Planillas de Avance y Liquidación</string></attribute>
+      <layout class="QVBoxLayout" name="layout_tab_planillas">
+       <item>
+        <layout class="QHBoxLayout" name="barra_planilla">
+         <item><widget class="QLabel" name="lbl_estado_reaj_plan"><property name="text"><string>Estado Reajuste:</string></property></widget></item>
+         <item>
+          <widget class="QComboBox" name="combo_estado_reajuste_planilla">
+           <item><property name="text"><string>PROVISIONAL</string></property></item>
+           <item><property name="text"><string>DEFINITIVA</string></property></item>
+           <item><property name="text"><string>RENUNCIADO</string></property></item>
+          </widget>
+         </item>
+         <item><widget class="QLabel" name="lbl_ant_plan"><property name="text"><string>Amort. Anticipo (%):</string></property></widget></item>
+         <item><widget class="QDoubleSpinBox" name="spin_anticipo_pct"><property name="maximum"><double>100.0</double></property><property name="value"><double>30.0</double></property></widget></item>
+         <item><widget class="QLabel" name="lbl_multa_plan"><property name="text"><string>Multas / Retenciones (USD):</string></property></widget></item>
+         <item><widget class="QDoubleSpinBox" name="spin_multa_planilla"><property name="maximum"><double>9999999.99</double></property><property name="value"><double>0.0</double></property></widget></item>
+         <item><widget class="QPushButton" name="btn_calcular_planilla"><property name="text"><string>Liquidar Planilla (P0 Neto)</string></property></widget></item>
+         <item><spacer name="espaciador_plan"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tabla_items_planilla">
+         <property name="alternatingRowColors"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lbl_resumen_planilla">
+         <property name="text"><string>Ejecutado: 0.00 | P0 Neto: 0.00 | Reajuste: 0.00 | LÍQUIDO A PAGAR: 0.00 USD</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_control_legal_losncp">
+      <attribute name="title"><string>4. Control Legal: Multas y Variaciones LOSNCP</string></attribute>
+      <layout class="QVBoxLayout" name="layout_tab_control_legal">
+       <item>
+        <widget class="QGroupBox" name="grupo_multas_losncp">
+         <property name="title"><string>Calculadora de Multas Contractuales — 1 × 1.000 diario sobre Obligación Incumplida (RGLOSNCP Art. 375)</string></property>
+         <layout class="QHBoxLayout" name="layout_multas_losncp">
+          <item><widget class="QLabel" name="lbl_oblig_incump"><property name="text"><string>Obligación incumplida (USD):</string></property></widget></item>
+          <item><widget class="QDoubleSpinBox" name="spin_obligacion_incumplida"><property name="maximum"><double>999999999.99</double></property><property name="value"><double>25000.0</double></property></widget></item>
+          <item><widget class="QLabel" name="lbl_dias_ret"><property name="text"><string>Días retraso:</string></property></widget></item>
+          <item><widget class="QSpinBox" name="spin_dias_retraso"><property name="maximum"><number>3650</number></property><property name="value"><number>0</number></property></widget></item>
+          <item><widget class="QPushButton" name="btn_calcular_multa_losncp"><property name="text"><string>Calcular y Aplicar a Planilla</string></property></widget></item>
+          <item><widget class="QLabel" name="lbl_resultado_multa"><property name="text"><string>Multa: 0.00 USD</string></property></widget></item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="grupo_variaciones_losncp">
+         <property name="title"><string>Control de Topes de Variaciones de Obra (LOSNCP Arts. 87–89 / RGLOSNCP Art. 387: 5% / 2% / 8% / 15%)</string></property>
+         <layout class="QFormLayout" name="form_variaciones_losncp">
+          <item row="0" column="0"><widget class="QLabel" name="lbl_cp"><property name="text"><string>Contrato Principal (USD):</string></property></widget></item>
+          <item row="0" column="1"><widget class="QDoubleSpinBox" name="spin_contrato_principal"><property name="maximum"><double>999999999.99</double></property><property name="value"><double>100000.0</double></property></widget></item>
+          <item row="1" column="0"><widget class="QLabel" name="lbl_dc"><property name="text"><string>Diferencia de Cantidades — tope 5% (USD):</string></property></widget></item>
+          <item row="1" column="1"><widget class="QDoubleSpinBox" name="spin_dif_cantidades"><property name="maximum"><double>999999999.99</double></property><property name="value"><double>0.0</double></property></widget></item>
+          <item row="2" column="0"><widget class="QLabel" name="lbl_ot"><property name="text"><string>Órdenes de Trabajo — tope 2% (USD):</string></property></widget></item>
+          <item row="2" column="1"><widget class="QDoubleSpinBox" name="spin_ordenes_trabajo"><property name="maximum"><double>999999999.99</double></property><property name="value"><double>0.0</double></property></widget></item>
+          <item row="3" column="0"><widget class="QLabel" name="lbl_cc"><property name="text"><string>Contratos Complementarios — tope 8% (USD):</string></property></widget></item>
+          <item row="3" column="1"><widget class="QDoubleSpinBox" name="spin_complementarios"><property name="maximum"><double>999999999.99</double></property><property name="value"><double>0.0</double></property></widget></item>
+          <item row="4" column="1"><widget class="QPushButton" name="btn_validar_variaciones"><property name="text"><string>Validar Topes Legales de Obra</string></property></widget></item>
+          <item row="5" column="0" colspan="2">
+           <widget class="QLabel" name="lbl_resultado_variaciones">
+            <property name="wordWrap"><bool>true</bool></property>
+            <property name="text"><string>Estado legal: Dentro de los topes ordinarios (0.00% acumulado).</string></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item><spacer name="espaciador_legal"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

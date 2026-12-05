@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ModuloPresupuesto</class>
+ <widget class="QWidget" name="ModuloPresupuesto">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Presupuesto de Obra</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout_principal_presupuesto">
+   <item>
+    <layout class="QHBoxLayout" name="barra_parametros_presupuesto">
+     <item>
+      <widget class="QLabel" name="lbl_ind_pres">
+       <property name="text"><string>Indirectos (%):</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDoubleSpinBox" name="spin_indirectos_pres">
+       <property name="maximum"><double>100.000000000000000</double></property>
+       <property name="value"><double>20.000000000000000</double></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lbl_iva_pres">
+       <property name="text"><string>IVA (%):</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDoubleSpinBox" name="spin_iva_pres">
+       <property name="maximum"><double>50.000000000000000</double></property>
+       <property name="value"><double>15.000000000000000</double></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_nuevo_capitulo_pres">
+       <property name="text"><string>+ Capítulo</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_nuevo_subcapitulo_pres">
+       <property name="text"><string>+ Subcapítulo</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_insertar_desde_base_pres">
+       <property name="text"><string>+ Desde Base APU...</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_agregar_rubro_pres">
+       <property name="text"><string>+ Rubro Rápido</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_eliminar_nodo_pres">
+       <property name="text"><string>Eliminar</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_recalcular_pres">
+       <property name="text"><string>Recalcular</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="espaciador_pres">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="subpestanas_presupuesto">
+     <widget class="QWidget" name="tab_arbol_presupuesto">
+      <attribute name="title"><string>Presupuesto Jerárquico</string></attribute>
+      <layout class="QVBoxLayout" name="layout_tab_arbol">
+       <item>
+        <widget class="QTreeWidget" name="arbol_presupuesto">
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <column><property name="text"><string>Código / Capítulo</string></property></column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_desglose_recursos">
+      <attribute name="title"><string>Desglose Consolidado de Recursos</string></attribute>
+      <layout class="QVBoxLayout" name="layout_tab_desglose">
+       <item>
+        <layout class="QHBoxLayout" name="barra_filtro_desglose">
+         <item><widget class="QLabel" name="lbl_filtro_desglose"><property name="text"><string>Filtrar por grupo:</string></property></widget></item>
+         <item>
+          <widget class="QComboBox" name="combo_filtro_desglose">
+           <item><property name="text"><string>TODOS</string></property></item>
+           <item><property name="text"><string>EQ</string></property></item>
+           <item><property name="text"><string>MO</string></property></item>
+           <item><property name="text"><string>MAT</string></property></item>
+           <item><property name="text"><string>TR</string></property></item>
+          </widget>
+         </item>
+         <item>
+          <spacer name="espaciador_desg">
+           <property name="orientation"><enum>Qt::Horizontal</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tabla_desglose_recursos">
+         <property name="alternatingRowColors"><bool>true</bool></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="barra_totales_presupuesto">
+     <item><widget class="QLabel" name="lbl_total_directo_pres"><property name="text"><string>Costo Directo: 0.00 USD</string></property></widget></item>
+     <item><widget class="QLabel" name="lbl_subtotal_obra_pres"><property name="text"><string>Subtotal Obra: 0.00 USD</string></property></widget></item>
+     <item><widget class="QLabel" name="lbl_iva_valor_pres"><property name="text"><string>IVA: 0.00 USD</string></property></widget></item>
+     <item><widget class="QLabel" name="lbl_total_general_pres"><property name="text"><string>TOTAL GENERAL: 0.00 USD</string></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ModuloProyectos</class>
+ <widget class="QWidget" name="ModuloProyectos">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="layout_principal_proyectos">
+   <item>
+    <layout class="QHBoxLayout" name="barra_acciones_proyectos">
+     <item>
+      <widget class="QPushButton" name="btn_nuevo_proyecto">
+       <property name="text">
+        <string>+ Nuevo Proyecto</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_guardar_proyecto">
+       <property name="text">
+        <string>Guardar Metadatos</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_duplicar_proyecto">
+       <property name="text">
+        <string>Duplicar Proyecto</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_eliminar_proyecto">
+       <property name="text">
+        <string>Eliminar</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="espaciador_proy">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_activar_proyecto">
+       <property name="text">
+        <string>Abrir como Proyecto Activo →</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QSplitter" name="divisor_proyectos">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <widget class="QTableWidget" name="tabla_proyectos">
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
+      </property>
+      <property name="selectionMode">
+       <enum>QAbstractItemView::SingleSelection</enum>
+      </property>
+     </widget>
+     <widget class="QGroupBox" name="grupo_detalle_proyecto">
+      <property name="title">
+       <string>Datos Generales y Normativos del Proceso / Obra (LOSNCP)</string>
+      </property>
+      <layout class="QFormLayout" name="form_proyecto">
+       <item row="0" column="0">
+        <widget class="QLabel" name="lbl_ident">
+         <property name="text">
+          <string>Identificador:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="entrada_identificador_proy"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="lbl_num">
+         <property name="text">
+          <string>Número / Código:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="entrada_numero_proy"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="lbl_nom">
+         <property name="text">
+          <string>Nombre de Obra:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="entrada_nombre_proy"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="lbl_ubic">
+         <property name="text">
+          <string>Ubicación:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLineEdit" name="entrada_ubicacion_proy"/>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="lbl_cont">
+         <property name="text">
+          <string>Contratista / Oferente:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QLineEdit" name="entrada_contratista_proy"/>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="lbl_fisc">
+         <property name="text">
+          <string>Entidad / Fiscalizador:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QLineEdit" name="entrada_fiscalizador_proy"/>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="lbl_est">
+         <property name="text">
+          <string>Estado:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="QComboBox" name="combo_estado_proy">
+         <item><property name="text"><string>EN OFERTA</string></property></item>
+         <item><property name="text"><string>EN EJECUCIÓN</string></property></item>
+         <item><property name="text"><string>FINALIZADO</string></property></item>
+         <item><property name="text"><string>BORRADOR</string></property></item>
+        </widget>
+       </item>
+       <item row="7" column="0">
+        <widget class="QLabel" name="lbl_ind_proy">
+         <property name="text">
+          <string>Indirectos (%):</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <widget class="QDoubleSpinBox" name="spin_indirectos_proy">
+         <property name="maximum">
+          <double>100.000000000000000</double>
+         </property>
+         <property name="value">
+          <double>20.000000000000000</double>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="0">
+        <widget class="QLabel" name="lbl_cpc_proy">
+         <property name="text">
+          <string>Código CPC (SERCOP):</string>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="1">
+        <widget class="QLineEdit" name="entrada_cpc_proy">
+         <property name="placeholderText">
+          <string>Ej. 532110011 (Obra civil)</string>
+         </property>
+        </widget>
+       </item>
+       <item row="9" column="0">
+        <widget class="QLabel" name="lbl_regimen_proy">
+         <property name="text">
+          <string>Régimen / Procedimiento:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="9" column="1">
+        <widget class="QComboBox" name="combo_procedimiento_proy">
+         <item><property name="text"><string>LICITACION_OBRA</string></property></item>
+         <item><property name="text"><string>INFIMA_CUANTIA</string></property></item>
+         <item><property name="text"><string>OBRA_PRIVADA</string></property></item>
+        </widget>
+       </item>
+       <item row="10" column="0">
+        <widget class="QLabel" name="lbl_cierre_proy">
+         <property name="text">
+          <string>Fecha Cierre Oferta:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="10" column="1">
+        <widget class="QDateEdit" name="fecha_cierre_proy">
+         <property name="calendarPopup">
+          <bool>true</bool>
+         </property>
+         <property name="displayFormat">
+          <string>yyyy-MM-dd</string>
+         </property>
+        </widget>
+       </item>
+       <item row="11" column="0">
+        <widget class="QLabel" name="lbl_b0_titulo_proy">
+         <property name="text">
+          <string>Fecha Base B0 (-30 días):</string>
+         </property>
+        </widget>
+       </item>
+       <item row="11" column="1">
+        <widget class="QLabel" name="lbl_fecha_b0_proy">
+         <property name="text">
+          <string>—</string>
+         </property>
+        </widget>
+       </item>
+       <item row="12" column="0">
+        <widget class="QLabel" name="lbl_vae_proy">
+         <property name="text">
+          <string>Meta VAE (%):</string>
+         </property>
+        </widget>
+       </item>
+       <item row="12" column="1">
+        <widget class="QDoubleSpinBox" name="spin_vae_proy">
+         <property name="maximum">
+          <double>100.000000000000000</double>
+         </property>
+        </widget>
+       </item>
+       <item row="13" column="1">
+        <widget class="QCheckBox" name="chk_renuncia_reajuste_proy">
+         <property name="text">
+          <string>Renuncia expresa al reajuste de precios (RGLOSNCP Art. 386)</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_estado_proyectos">
+     <property name="text">
+      <string>Proyecto activo: PROY-PRINCIPAL</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

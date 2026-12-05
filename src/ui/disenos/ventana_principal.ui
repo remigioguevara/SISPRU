@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>VentanaPrincipalSispru</class>
+ <widget class="QMainWindow" name="VentanaPrincipalSispru">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>SISPRU — Sistema de Presupuestos, APU, Cronograma Valorado y Reajuste (Ecuador)</string>
+  </property>
+  <widget class="QWidget" name="widget_central">
+   <layout class="QVBoxLayout" name="layout_central">
+    <item>
+     <widget class="QTabWidget" name="pestanas_principales">
+      <property name="documentMode">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="barra_menu">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1280</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu_archivo">
+    <property name="title">
+     <string>&amp;Archivo</string>
+    </property>
+    <addaction name="accion_guardar_bd"/>
+    <addaction name="separator"/>
+    <addaction name="accion_importar_excel"/>
+    <addaction name="accion_plantilla_excel"/>
+    <addaction name="separator"/>
+    <addaction name="accion_importar_ipco_inec"/>
+    <addaction name="accion_plantilla_ipco_inec"/>
+    <addaction name="accion_importar_indices"/>
+    <addaction name="separator"/>
+    <addaction name="accion_salir"/>
+   </widget>
+   <widget class="QMenu" name="menu_reportes">
+    <property name="title">
+     <string>&amp;Reportes</string>
+    </property>
+    <addaction name="accion_exportar_apu_pdf"/>
+    <addaction name="accion_exportar_apu_excel"/>
+    <addaction name="separator"/>
+    <addaction name="accion_exportar_pres_pdf"/>
+    <addaction name="accion_exportar_pres_excel"/>
+    <addaction name="separator"/>
+    <addaction name="accion_exportar_cron_pdf"/>
+    <addaction name="accion_exportar_cron_excel"/>
+    <addaction name="separator"/>
+    <addaction name="accion_exportar_reajuste_excel"/>
+   </widget>
+   <widget class="QMenu" name="menu_ayuda">
+    <property name="title">
+     <string>A&amp;yuda</string>
+    </property>
+    <addaction name="accion_manual_usuario"/>
+    <addaction name="separator"/>
+    <addaction name="accion_acerca_de"/>
+   </widget>
+   <addaction name="menu_archivo"/>
+   <addaction name="menu_reportes"/>
+   <addaction name="menu_ayuda"/>
+  </widget>
+  <widget class="QStatusBar" name="barra_estado"/>
+  <action name="accion_guardar_bd">
+   <property name="text">
+    <string>Guardar Proyecto y Catálogo en SQLite</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
+   </property>
+  </action>
+  <action name="accion_importar_excel">
+   <property name="text">
+    <string>Importar APU y Rubros desde Excel (.xlsx)...</string>
+   </property>
+  </action>
+  <action name="accion_plantilla_excel">
+   <property name="text">
+    <string>Generar Plantilla Excel de APU y Presupuesto...</string>
+   </property>
+  </action>
+  <action name="accion_importar_ipco_inec">
+   <property name="text">
+    <string>Importar Planilla IPCO / IPC INEC (.xlsx / .csv)...</string>
+   </property>
+  </action>
+  <action name="accion_plantilla_ipco_inec">
+   <property name="text">
+    <string>Generar Plantilla IPCO INEC (.xlsx)...</string>
+   </property>
+  </action>
+  <action name="accion_importar_indices">
+   <property name="text">
+    <string>Importar Histórico INEC (.pro)...</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+I</string>
+   </property>
+  </action>
+  <action name="accion_salir">
+   <property name="text">
+    <string>Salir</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
+  </action>
+  <action name="accion_manual_usuario">
+   <property name="text">
+    <string>Manual de Usuario y Guía de Uso...</string>
+   </property>
+   <property name="shortcut">
+    <string>F1</string>
+   </property>
+  </action>
+  <action name="accion_exportar_apu_pdf">
+   <property name="text">
+    <string>Exportar APU a PDF...</string>
+   </property>
+  </action>
+  <action name="accion_exportar_apu_excel">
+   <property name="text">
+    <string>Exportar APU a Excel...</string>
+   </property>
+  </action>
+  <action name="accion_exportar_pres_pdf">
+   <property name="text">
+    <string>Exportar Tabla de Rubros / Presupuesto a PDF...</string>
+   </property>
+  </action>
+  <action name="accion_exportar_pres_excel">
+   <property name="text">
+    <string>Exportar Tabla de Rubros y Desglose a Excel...</string>
+   </property>
+  </action>
+  <action name="accion_exportar_cron_pdf">
+   <property name="text">
+    <string>Exportar Cronograma Valorado y Curva S a PDF...</string>
+   </property>
+  </action>
+  <action name="accion_exportar_cron_excel">
+   <property name="text">
+    <string>Exportar Cronograma Valorado a Excel...</string>
+   </property>
+  </action>
+  <action name="accion_exportar_reajuste_excel">
+   <property name="text">
+    <string>Exportar Fórmula Polinómica y Reajuste a Excel...</string>
+   </property>
+  </action>
+  <action name="accion_acerca_de">
+   <property name="text">
+    <string>Acerca de SISPRU...</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

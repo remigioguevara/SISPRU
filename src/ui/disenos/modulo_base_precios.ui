@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ModuloBasePrecios</class>
+ <widget class="QWidget" name="ModuloBasePrecios">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="layout_principal_base">
+   <item>
+    <layout class="QHBoxLayout" name="barra_superior_base">
+     <item>
+      <widget class="QLabel" name="lbl_base_activa">
+       <property name="text">
+        <string>Base de Precios:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="combo_base_precios"/>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_nueva_base">
+       <property name="text">
+        <string>+ Nueva Base</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_recalcular_base">
+       <property name="toolTip">
+        <string>Recalcula el costo directo de todos los APUs usando los precios actuales de recursos</string>
+       </property>
+       <property name="text">
+        <string>Recalcular Toda la Base</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="espaciador_base">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="subpestanas_base">
+     <widget class="QWidget" name="tab_catalogo_recursos">
+      <attribute name="title">
+       <string>Catálogo de Recursos (EQ / MO / MAT / TR)</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="layout_recursos">
+       <item>
+        <layout class="QHBoxLayout" name="barra_filtro_recursos">
+         <item>
+          <widget class="QComboBox" name="combo_filtro_grupo_rec">
+           <item><property name="text"><string>TODOS</string></property></item>
+           <item><property name="text"><string>EQ</string></property></item>
+           <item><property name="text"><string>MO</string></property></item>
+           <item><property name="text"><string>MAT</string></property></item>
+           <item><property name="text"><string>TR</string></property></item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="entrada_buscar_recurso">
+           <property name="placeholderText">
+            <string>Buscar recurso por código o descripción...</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tabla_recursos_catalogo">
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="grupo_editor_recurso">
+         <property name="title">
+          <string>Crear / Editar Recurso</string>
+         </property>
+         <layout class="QHBoxLayout" name="layout_editor_rec">
+          <item>
+           <widget class="QComboBox" name="combo_tipo_rec">
+            <item><property name="text"><string>EQ</string></property></item>
+            <item><property name="text"><string>MO</string></property></item>
+            <item><property name="text"><string>MAT</string></property></item>
+            <item><property name="text"><string>TR</string></property></item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="entrada_codigo_rec">
+            <property name="placeholderText"><string>Código (ej. MAT-01)</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="entrada_desc_rec">
+            <property name="placeholderText"><string>Descripción del insumo</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="entrada_unidad_rec">
+            <property name="placeholderText"><string>Und. (m3, h, kg)</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDoubleSpinBox" name="spin_precio_rec">
+            <property name="decimals"><number>4</number></property>
+            <property name="maximum"><double>999999.999900000047311</double></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_guardar_recurso">
+            <property name="text"><string>Guardar Recurso</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_eliminar_recurso">
+            <property name="text"><string>Eliminar</string></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_biblioteca_apus">
+      <attribute name="title">
+       <string>Biblioteca de APUs (Rubros)</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="layout_biblioteca_apus">
+       <item>
+        <layout class="QHBoxLayout" name="barra_biblioteca_apus">
+         <item>
+          <widget class="QLineEdit" name="entrada_buscar_apu_bib">
+           <property name="placeholderText"><string>Buscar APU por código o descripción...</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_abrir_apu_editor">
+           <property name="text"><string>Abrir en Editor APU →</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_eliminar_apu_bib">
+           <property name="text"><string>Eliminar APU</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tabla_biblioteca_apus">
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_estado_base">
+     <property name="text"><string>Base de precios lista.</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

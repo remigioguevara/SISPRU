@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ModuloApu</class>
+ <widget class="QWidget" name="ModuloApu">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Análisis de Precios Unitarios (APU)</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout_principal_apu">
+   <item>
+    <widget class="QGroupBox" name="grupo_cabecera_apu">
+     <property name="title">
+      <string>Datos del Rubro / APU</string>
+     </property>
+     <layout class="QGridLayout" name="grid_cabecera_apu">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lbl_codigo_apu">
+        <property name="text">
+         <string>Código:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="entrada_codigo_apu">
+        <property name="text">
+         <string>HOR-210</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="lbl_unidad_apu">
+        <property name="text">
+         <string>Unidad:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QLineEdit" name="entrada_unidad_apu">
+        <property name="text">
+         <string>m3</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="4">
+       <widget class="QLabel" name="lbl_indirectos_apu">
+        <property name="text">
+         <string>Indirectos (%):</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="5">
+       <widget class="QDoubleSpinBox" name="spin_indirectos_apu">
+        <property name="toolTip">
+         <string>Porcentaje de costos indirectos aplicados sobre el costo directo (%)</string>
+        </property>
+        <property name="maximum">
+         <double>100.000000000000000</double>
+        </property>
+        <property name="value">
+         <double>20.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lbl_descripcion_apu">
+        <property name="text">
+         <string>Descripción:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1" colspan="5">
+       <widget class="QLineEdit" name="entrada_descripcion_apu">
+        <property name="text">
+         <string>Hormigón simple f'c=210 kg/cm2</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="barra_acciones_apu">
+     <item>
+      <widget class="QPushButton" name="btn_agregar_componente">
+       <property name="text">
+        <string>+ Agregar Componente</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_eliminar_componente">
+       <property name="text">
+        <string>Eliminar Seleccionado</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_recalcular_apu">
+       <property name="text">
+        <string>Recalcular APU</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="espaciador_apu">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="tabla_componentes_apu">
+     <property name="alternatingRowColors">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="grupo_resumen_apu">
+     <property name="title">
+      <string>Resumen Económico (USD)</string>
+     </property>
+     <layout class="QGridLayout" name="grid_resumen_apu">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lbl_res_eq">
+        <property name="text">
+         <string>Equipos: 0.0000 USD</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="lbl_res_mo">
+        <property name="text">
+         <string>Mano de Obra: 0.0000 USD</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="lbl_res_mat">
+        <property name="text">
+         <string>Materiales: 0.0000 USD</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QLabel" name="lbl_res_tr">
+        <property name="text">
+         <string>Transporte: 0.0000 USD</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lbl_costo_directo">
+        <property name="text">
+         <string>Costo Directo: 0.0000 USD</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="lbl_costo_indirecto">
+        <property name="text">
+         <string>Indirectos: 0.0000 USD</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2" colspan="2">
+       <widget class="QLabel" name="lbl_precio_unitario">
+        <property name="text">
+         <string>PRECIO UNITARIO: 0.00 USD</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

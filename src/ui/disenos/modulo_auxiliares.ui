@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ModuloAuxiliares</class>
+ <widget class="QWidget" name="ModuloAuxiliares">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="layout_principal_auxiliares">
+   <item>
+    <widget class="QTabWidget" name="pestanas_auxiliares">
+     <widget class="QWidget" name="tab_aux_equipo">
+      <attribute name="title">
+       <string>1. Costo Horario de Equipo</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="layout_aux_eq">
+       <item>
+        <layout class="QHBoxLayout" name="barra_eq">
+         <item><widget class="QLabel" name="lbl_cod_eq"><property name="text"><string>Código EQ:</string></property></widget></item>
+         <item><widget class="QLineEdit" name="entrada_codigo_eq"><property name="text"><string>EQ-VOLQ-8M3</string></property></widget></item>
+         <item><widget class="QLabel" name="lbl_desc_eq"><property name="text"><string>Equipo:</string></property></widget></item>
+         <item><widget class="QLineEdit" name="entrada_desc_eq"><property name="text"><string>Volqueta 8 m3</string></property></widget></item>
+         <item><widget class="QPushButton" name="btn_guardar_aux_eq"><property name="text"><string>Guardar en Catálogo EQ</string></property></widget></item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tabla_aux_equipo">
+         <property name="alternatingRowColors"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lbl_total_aux_eq">
+         <property name="text"><string>Costo Horario Total Equipo: 0.0000 USD/h</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_aux_mo">
+      <attribute name="title">
+       <string>2. Salario Real de Mano de Obra</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="layout_aux_mo">
+       <item>
+        <layout class="QGridLayout" name="grid_aux_mo">
+         <item row="0" column="0"><widget class="QLabel" name="lbl_cod_mo"><property name="text"><string>Código MO:</string></property></widget></item>
+         <item row="0" column="1"><widget class="QLineEdit" name="entrada_codigo_mo"><property name="text"><string>MO-ALB</string></property></widget></item>
+         <item row="0" column="2"><widget class="QLabel" name="lbl_desc_mo"><property name="text"><string>Categoría:</string></property></widget></item>
+         <item row="0" column="3"><widget class="QLineEdit" name="entrada_desc_mo"><property name="text"><string>Albañil (Estr. Ocup. D2)</string></property></widget></item>
+         <item row="1" column="0"><widget class="QLabel" name="lbl_sal_ley"><property name="text"><string>Salario Ley (USD/mes):</string></property></widget></item>
+         <item row="1" column="1"><widget class="QDoubleSpinBox" name="spin_salario_ley"><property name="maximum"><double>99999.99</double></property><property name="value"><double>460.00</double></property></widget></item>
+         <item row="1" column="2"><widget class="QLabel" name="lbl_transp_mo"><property name="text"><string>Transporte (USD/mes):</string></property></widget></item>
+         <item row="1" column="3"><widget class="QDoubleSpinBox" name="spin_transporte_mo"><property name="maximum"><double>9999.99</double></property><property name="value"><double>29.00</double></property></widget></item>
+         <item row="2" column="0"><widget class="QLabel" name="lbl_horas_mo"><property name="text"><string>Horas Laborables/mes:</string></property></widget></item>
+         <item row="2" column="1"><widget class="QDoubleSpinBox" name="spin_horas_mo"><property name="minimum"><double>1.00</double></property><property name="maximum"><double>320.00</double></property><property name="value"><double>160.00</double></property></widget></item>
+         <item row="2" column="3"><widget class="QPushButton" name="btn_guardar_aux_mo"><property name="text"><string>Guardar en Catálogo MO</string></property></widget></item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tabla_aux_mo">
+         <property name="alternatingRowColors"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lbl_total_aux_mo">
+         <property name="text"><string>Costo Mensual: 0.00 USD | Salario Real Hora: 0.0000 USD/h</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_aux_tr">
+      <attribute name="title">
+       <string>3. Transporte por Ciclo</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="layout_aux_tr">
+       <item>
+        <layout class="QFormLayout" name="form_aux_tr">
+         <item row="0" column="0"><widget class="QLabel" name="lbl_cod_tr"><property name="text"><string>Código Recurso TR:</string></property></widget></item>
+         <item row="0" column="1"><widget class="QLineEdit" name="entrada_codigo_tr"><property name="text"><string>TR-ARIDOS-5KM</string></property></widget></item>
+         <item row="1" column="0"><widget class="QLabel" name="lbl_desc_tr"><property name="text"><string>Descripción:</string></property></widget></item>
+         <item row="1" column="1"><widget class="QLineEdit" name="entrada_desc_tr"><property name="text"><string>Transporte de áridos en volqueta 8 m3 (d=5 km)</string></property></widget></item>
+         <item row="2" column="0"><widget class="QLabel" name="lbl_tarifa_tr"><property name="text"><string>Tarifa Horaria Equipo (USD/h):</string></property></widget></item>
+         <item row="2" column="1"><widget class="QDoubleSpinBox" name="spin_tarifa_tr"><property name="maximum"><double>9999.99</double></property><property name="value"><double>30.00</double></property></widget></item>
+         <item row="3" column="0"><widget class="QLabel" name="lbl_cap_tr"><property name="text"><string>Capacidad C (m³):</string></property></widget></item>
+         <item row="3" column="1"><widget class="QDoubleSpinBox" name="spin_capacidad_tr"><property name="minimum"><double>0.10</double></property><property name="maximum"><double>500.00</double></property><property name="value"><double>8.00</double></property></widget></item>
+         <item row="4" column="0"><widget class="QLabel" name="lbl_tu_tr"><property name="text"><string>Tiempo Útil tu (min/h):</string></property></widget></item>
+         <item row="4" column="1"><widget class="QDoubleSpinBox" name="spin_tiempo_util_tr"><property name="minimum"><double>1.00</double></property><property name="maximum"><double>60.00</double></property><property name="value"><double>50.00</double></property></widget></item>
+         <item row="5" column="0"><widget class="QLabel" name="lbl_vel_tr"><property name="text"><string>Velocidad Media v (km/h):</string></property></widget></item>
+         <item row="5" column="1"><widget class="QDoubleSpinBox" name="spin_velocidad_tr"><property name="minimum"><double>1.00</double></property><property name="maximum"><double>120.00</double></property><property name="value"><double>30.00</double></property></widget></item>
+         <item row="6" column="0"><widget class="QLabel" name="lbl_dist_tr"><property name="text"><string>Distancia d (km):</string></property></widget></item>
+         <item row="6" column="1"><widget class="QDoubleSpinBox" name="spin_distancia_tr"><property name="maximum"><double>500.00</double></property><property name="value"><double>5.00</double></property></widget></item>
+         <item row="7" column="0"><widget class="QLabel" name="lbl_tf_tr"><property name="text"><string>Tiempo Fijo carga/descarga tf (min):</string></property></widget></item>
+         <item row="7" column="1"><widget class="QDoubleSpinBox" name="spin_tiempo_fijo_tr"><property name="maximum"><double>120.00</double></property><property name="value"><double>5.00</double></property></widget></item>
+         <item row="8" column="0"><widget class="QLabel" name="lbl_fc_tr"><property name="text"><string>Factor de Compactación fc:</string></property></widget></item>
+         <item row="8" column="1"><widget class="QDoubleSpinBox" name="spin_compactacion_tr"><property name="minimum"><double>0.10</double></property><property name="maximum"><double>2.00</double></property><property name="singleStep"><double>0.05</double></property><property name="value"><double>1.00</double></property></widget></item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="barra_res_tr">
+         <item><widget class="QLabel" name="lbl_resultado_tr"><property name="text"><string>Ciclo: 0 min | Rendimiento: 0 m³/h | Costo Unitario: 0.0000 USD/m³</string></property></widget></item>
+         <item><widget class="QPushButton" name="btn_guardar_aux_tr"><property name="text"><string>Guardar en Catálogo TR</string></property></widget></item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,10 @@
+{
+  "color_primario": "1F4E78",
+  "color_secundario": "D9E1F2",
+  "color_total": "E2EFDA",
+  "color_borde": "BFBFBF",
+  "fuente": "Calibri",
+  "tamano_titulo": 13,
+  "moneda": "#,##0.00",
+  "cantidad": "#,##0.0000"
+}

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ModuloIndices</class>
+ <widget class="QWidget" name="ModuloIndices">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1050</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Catálogo de Índices de Precios de la Construcción — INEC (IPCO / IPC)</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout_principal_indices">
+   <item>
+    <layout class="QHBoxLayout" name="barra_superior_indices">
+     <item>
+      <widget class="QLineEdit" name="entrada_buscar_indice">
+       <property name="placeholderText">
+        <string>Buscar índice por código o descripción...</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_importar_ipco_inec">
+       <property name="toolTip">
+        <string>Importar planilla mensual oficial IPCO / IPC del INEC (.xlsx o .csv) en segundo plano</string>
+       </property>
+       <property name="text">
+        <string>Importar IPCO INEC (.xlsx/.csv)...</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_importar_pro">
+       <property name="toolTip">
+        <string>Importar catálogo histórico desde archivo .pro en modo solo lectura (en segundo plano)</string>
+       </property>
+       <property name="text">
+        <string>Importar Histórico (.pro)...</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_actualizar_indices">
+       <property name="text">
+        <string>Recargar</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QProgressBar" name="barra_progreso_indices">
+     <property name="visible">
+      <bool>false</bool>
+     </property>
+     <property name="value">
+      <number>0</number>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QSplitter" name="divisor_indices">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <widget class="QTableWidget" name="tabla_catalogo_indices">
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
+      </property>
+      <property name="selectionMode">
+       <enum>QAbstractItemView::SingleSelection</enum>
+      </property>
+     </widget>
+     <widget class="QSplitter" name="divisor_detalle_indice">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <widget class="QWidget" name="contenedor_grafico_indice"/>
+      <widget class="QTableWidget" name="tabla_serie_indice">
+       <property name="alternatingRowColors">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="barra_editor_valor_indice">
+     <item><widget class="QLabel" name="lbl_ed_anio"><property name="text"><string>Año:</string></property></widget></item>
+     <item><widget class="QSpinBox" name="spin_anio_indice"><property name="minimum"><number>1990</number></property><property name="maximum"><number>2100</number></property><property name="value"><number>2026</number></property></widget></item>
+     <item><widget class="QLabel" name="lbl_ed_mes"><property name="text"><string>Mes:</string></property></widget></item>
+     <item><widget class="QSpinBox" name="spin_mes_indice"><property name="minimum"><number>1</number></property><property name="maximum"><number>12</number></property><property name="value"><number>1</number></property></widget></item>
+     <item><widget class="QLabel" name="lbl_ed_val"><property name="text"><string>Valor Índice:</string></property></widget></item>
+     <item><widget class="QDoubleSpinBox" name="spin_valor_indice"><property name="decimals"><number>4</number></property><property name="maximum"><double>999999.9999</double></property><property name="value"><double>100.0000</double></property></widget></item>
+     <item><widget class="QPushButton" name="btn_guardar_valor_indice"><property name="text"><string>Guardar Valor Mensual</string></property></widget></item>
+     <item><spacer name="espaciador_ed_ind"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="etiqueta_estado_indices">
+     <property name="text">
+      <string>Listo. Seleccione un índice, importe una planilla IPCO INEC (.xlsx/.csv) o un histórico (.pro).</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
